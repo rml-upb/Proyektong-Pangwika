@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -41,8 +44,32 @@
         </div>
       </div>
 
-      <!-- Blankong Container para sa Mapa -->
-      <div class="content-placeholder"></div>
+      <!-- Mga rehiyon: pindutin para ilipat ang mapa -->
+      <div class="region-filter" role="group" aria-label="Pumili ng pulo o pangkat ng pulo">
+        <button type="button" class="region-chip active" data-region="all"><i class="fa-solid fa-earth-asia"></i> Buong Pilipinas</button>
+        <button type="button" class="region-chip" data-region="luzon"><span class="dot dot-luzon"></span> Luzon</button>
+        <button type="button" class="region-chip" data-region="visayas"><span class="dot dot-visayas"></span> Visayas</button>
+        <button type="button" class="region-chip" data-region="mindanao"><span class="dot dot-mindanao"></span> Mindanao</button>
+      </div>
+
+      <div class="map-layout">
+        <!-- Mapa -->
+        <div class="map-frame">
+          <div id="ph-map" role="application" aria-label="Interaktibong mapa ng Pilipinas na may mga salita para sa palay"></div>
+        </div>
+
+        <!-- Panel ng impormasyon -->
+        <aside class="info-panel" aria-live="polite">
+          <div id="mapInfo">
+            <div class="info-welcome">
+              <i class="fa-solid fa-wheat-awn"></i>
+              <h3>Mga Salita para sa Palay</h3>
+              <p>Pumili ng pin sa mapa o ng salita sa ibaba upang malaman ang kahulugan at pinagmulan nito sa iba&rsquo;t ibang wika ng bansa.</p>
+            </div>
+          </div>
+          <div class="word-index" id="wordIndex"></div>
+        </aside>
+      </div>
     </section>
   </main>
 
@@ -51,5 +78,235 @@
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
 
+  <script>
+    (function () {
+      /* ==========================================================
+         DATA NG MGA LOKASYON AT SALITA
+         Para magdagdag ng impormasyon: ilagay ang teksto sa  info: ""
+         ng salitang nais punan. Para magdagdag ng bagong lokasyon,
+         kopyahin ang isang bloke at palitan ang lat/lng.
+         ========================================================== */
+      var PLACES = [
+        /* ---------------- LUZON ---------------- */
+        {
+          id: 'bikol', region: 'luzon', name: 'Bikol', sub: 'Libon, Albay',
+          lat: 13.303, lng: 123.441,
+          words: [
+            {
+              word: 'Paroy', language: 'Wikang Bikol',
+              info: 'Ayon sa Manila Bulletin, mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay. Ipinagdiriwang ang Libon Paroy Festival bilang pasasalamat sa masaganang ani.'
+            }
+          ]
+        },
+        {
+          id: 'ifugao', region: 'luzon', name: 'Ifugao', sub: 'Cordillera Administrative Region',
+          lat: 16.83, lng: 121.17,
+          words: [
+            {
+              word: 'Page / Paguy', language: 'Wikang Ifugao',
+              info: 'Sa kulturang Ifugao, mayroong dokumentadong ugnayan sa pagtatanim ng tradisyonal na palay sa mga ritwal sa iba\u2019t ibang bahagi ng siklong agrikultural.'
+            }
+          ]
+        },
+        {
+          id: 'pangasinan', region: 'luzon', name: 'Pangasinan', sub: 'Rehiyon ng Ilocos',
+          lat: 15.95, lng: 120.30,
+          words: [
+            {
+              word: 'Ilik', language: 'Wikang Pangasinan',
+              info: '' /* <-- ILAGAY DITO ANG IMPORMASYON PARA SA "ILIK" */
+            }
+          ]
+        },
+
+        /* ---------------- VISAYAS ---------------- */
+        {
+          id: 'cebu', region: 'visayas', name: 'Cebu', sub: 'Gitnang Visayas',
+          lat: 10.32, lng: 123.89,
+          words: [
+            {
+              word: 'Pasi', language: 'Wikang Cebuano / Bisaya',
+              info: 'Naliligaw o natitirang butil ng palay na mayroon pang balat na hindi nagiling nang maayos at aksidenteng nahalo sa bigas.'
+            },
+            {
+              word: 'Tipasi', language: 'Wikang Cebuano',
+              info: 'Maliban sa kahulugang palay na may ipa o balat, ito rin ay ginagamit sa pangmamaliit ng isang tao na hindi mahalaga kumpara sa mas makapangyarihan.'
+            }
+          ]
+        },
+        {
+          id: 'aklan', region: 'visayas', name: 'Aklan', sub: 'Kanlurang Visayas',
+          lat: 11.70, lng: 122.37,
+          words: [
+            {
+              word: 'Paeay', language: 'Wikang Aklanon',
+              info: '' /* <-- ILAGAY DITO ANG IMPORMASYON PARA SA "PAEAY" */
+            }
+          ]
+        },
+
+        /* ---------------- MINDANAO ---------------- */
+        {
+          id: 'lanao', region: 'mindanao', name: 'Lanao del Sur', sub: 'Rehiyon ng Bangsamoro',
+          lat: 7.95, lng: 124.30,
+          words: [
+            {
+              word: 'Ilao', language: 'Wikang M\u00ebranaw (Maranao)',
+              info: '' /* <-- ILAGAY DITO ANG IMPORMASYON PARA SA "ILAO" */
+            }
+          ]
+        },
+        {
+          id: 'yakan', region: 'mindanao', name: 'Basilan', sub: 'Rehiyon ng Bangsamoro',
+          lat: 6.55, lng: 122.05,
+          words: [
+            {
+              word: 'Paley / Pey', language: 'Wikang Yakan',
+              info: '' /* <-- ILAGAY DITO ANG IMPORMASYON PARA SA "PALEY / PEY" */
+            }
+          ]
+        },
+        {
+          id: 'tboli', region: 'mindanao', name: 'South Cotabato', sub: 'Rehiyon ng SOCCSKSARGEN',
+          lat: 6.28, lng: 124.70,
+          words: [
+            {
+              word: 'Halay', language: 'Wikang T\u2019boli',
+              info: '' /* <-- ILAGAY DITO ANG IMPORMASYON PARA SA "HALAY" */
+            }
+          ]
+        }
+      ];
+
+      var REGIONS = {
+        all:      { label: 'Buong Pilipinas', bounds: [[4.8, 117.0], [19.6, 127.2]] },
+        luzon:    { label: 'Luzon',           bounds: [[12.3, 119.6], [18.9, 124.6]] },
+        visayas:  { label: 'Visayas',         bounds: [[9.0, 121.4], [12.3, 126.3]] },
+        mindanao: { label: 'Mindanao',        bounds: [[5.2, 121.6], [9.9, 126.8]] }
+      };
+
+      /* ---------------- Mapa ---------------- */
+      var map = L.map('ph-map', {
+        zoomControl: true,
+        minZoom: 5,
+        maxZoom: 12,
+        maxBounds: [[2.0, 112.0], [23.5, 132.0]],
+        maxBoundsViscosity: 0.8
+      });
+      map.fitBounds(REGIONS.all.bounds);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      /* ---------------- Mga pin ---------------- */
+      var markers = {};
+      var placeById = {};
+      var selectedId = null;
+
+      PLACES.forEach(function (p) {
+        placeById[p.id] = p;
+        var icon = L.divIcon({
+          className: 'pin-wrap',
+          html: '<span class="pin pin-' + p.region + '"><i class="fa-solid fa-wheat-awn"></i></span>',
+          iconSize: [42, 50],
+          iconAnchor: [21, 48]
+        });
+        var m = L.marker([p.lat, p.lng], { icon: icon, title: p.words.map(function (w) { return w.word; }).join(' \u00b7 ') + ' \u2013 ' + p.name, keyboard: true, riseOnHover: true }).addTo(map);
+        m.bindTooltip(p.words.map(function (w) { return w.word; }).join(' \u00b7 '), {
+          permanent: true, direction: 'top', offset: [0, -44], className: 'word-label word-label-' + p.region
+        });
+        m.on('click', function () { select(p.id); });
+        markers[p.id] = m;
+      });
+
+      /* ---------------- Panel ---------------- */
+      var info = document.getElementById('mapInfo');
+      var index = document.getElementById('wordIndex');
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+
+      function renderPlace(p) {
+        info.innerHTML = '';
+        var head = el('div', 'place-head place-' + p.region);
+        head.appendChild(el('span', 'place-region', REGIONS[p.region].label));
+        head.appendChild(el('h3', 'place-name', p.name));
+        var sub = el('p', 'place-sub');
+        sub.innerHTML = '<i class="fa-solid fa-location-dot"></i> ';
+        sub.appendChild(document.createTextNode(p.sub));
+        head.appendChild(sub);
+        info.appendChild(head);
+
+        p.words.forEach(function (w) {
+          var card = el('article', 'word-entry');
+          card.appendChild(el('span', 'word-lang', w.language));
+          card.appendChild(el('h4', 'word-entry-title', w.word));
+          card.appendChild(el('p', w.info ? 'word-entry-info' : 'word-entry-info info-empty',
+            w.info || 'Idadagdag pa ang impormasyon.'));
+          info.appendChild(card);
+        });
+      }
+
+      function buildIndex() {
+        ['luzon', 'visayas', 'mindanao'].forEach(function (r) {
+          var group = el('div', 'index-group');
+          var title = el('h5', 'index-title');
+          title.appendChild(el('span', 'dot dot-' + r));
+          title.appendChild(document.createTextNode(' ' + REGIONS[r].label));
+          group.appendChild(title);
+          var list = el('div', 'index-list');
+          PLACES.filter(function (p) { return p.region === r; }).forEach(function (p) {
+            p.words.forEach(function (w) {
+              var b = el('button', 'index-btn', w.word);
+              b.type = 'button';
+              b.dataset.place = p.id;
+              b.addEventListener('click', function () { select(p.id); });
+              list.appendChild(b);
+            });
+          });
+          group.appendChild(list);
+          index.appendChild(group);
+        });
+      }
+
+      function select(id) {
+        var p = placeById[id];
+        if (!p) return;
+        selectedId = id;
+        Object.keys(markers).forEach(function (k) {
+          var e = markers[k].getElement();
+          if (e) e.classList.toggle('is-selected', k === id);
+        });
+        Array.prototype.forEach.call(index.querySelectorAll('.index-btn'), function (b) {
+          b.classList.toggle('active', b.dataset.place === id);
+        });
+        renderPlace(p);
+        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 8), { duration: 1.1 });
+        if (window.innerWidth < 900) {
+          document.querySelector('.info-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      /* ---------------- Mga rehiyon ---------------- */
+      var chips = document.querySelectorAll('.region-chip');
+      Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener('click', function () {
+          Array.prototype.forEach.call(chips, function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          map.flyToBounds(REGIONS[chip.dataset.region].bounds, { duration: 1.1, padding: [20, 20] });
+        });
+      });
+
+      buildIndex();
+      // tiyaking tama ang laki ng mapa matapos mag-load ang layout
+      setTimeout(function () { map.invalidateSize(); map.fitBounds(REGIONS.all.bounds); }, 200);
+    })();
+  </script>
 </body>
 </html>
