@@ -42,6 +42,44 @@
 
   <!-- Main Container -->
   <main class="container">
+    <!-- Mga larawan: pindutin para palakihin. Palitan ang src at alt ng bawat larawan -->
+    <section class="image-gallery-section">
+      <div class="grid-3">
+        <figure class="image-card">
+          <button type="button" class="image-box image-trigger" aria-label="Palakihin ang Larawan 1">
+            <img class="gallery-img" src="pagay.jpeg" alt="Pagay">
+            <span class="image-placeholder-text">
+              <i class="fa-regular fa-image"></i>
+              <span>Larawan 1</span>
+            </span>
+            <span class="image-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </figure>
+        <figure class="image-card">
+          <button type="button" class="image-box image-trigger" aria-label="Palakihin ang Larawan 2">
+            <img class="gallery-img" src="pagayfestival.jpeg" alt="Pagay Festival">
+            <span class="image-placeholder-text">
+              <i class="fa-regular fa-image"></i>
+              <span>Larawan 2</span>
+            </span>
+            <span class="image-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </figure>
+        <figure class="image-card">
+          <button type="button" class="image-box image-trigger" aria-label="Palakihin ang Larawan 3">
+            <img class="gallery-img" src="pagay2.jpg" alt="Pagay">
+            <span class="image-placeholder-text">
+              <i class="fa-regular fa-image"></i>
+              <span>Larawan 3</span>
+            </span>
+            <span class="image-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </figure>
+      </div>
+      <!-- Iisang paglalarawan para sa tatlong larawan: palitan ang teksto sa ibaba -->
+      <p class="gallery-description" id="galleryDescription">Ang pagay o "unhusked rice" sa ilokano ay isang mahalagang bahagi ng kultura at agrikultura ng mga taga-Ilocos at mga lugar kung saan sinasalita ang ilokano.</p>
+    </section>
+
     <section class="card">
       <div class="card-header">
         <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
@@ -77,7 +115,7 @@
           <article class="lalawigan-card">
             <div class="feature-icon"><i class="fa-solid fa-recycle"></i></div>
             <span class="lalawigan-badge"><i class="fa-solid fa-location-dot"></i> Pasuquin, Ilocos Norte</span>
-            <h4>Dayami at Oyster Mushroom</h4>
+            <h4>Dayami ng Palay at Oyster Mushroom</h4>
             <p class="lalawigan-title">Dagdag-kabuhayan mula sa natitirang dayami</p>
             <p>Sa Pasuquin, Ilocos Norte ginagamit ng mga magsasaka ang natitirang dayami ng pagay sa pagpapalaki ng oyster mushroom na nakakatulong bilang dagdag sa kabuhayan ng mga taga-Ilocos.</p>
             <div class="chip-list">
@@ -93,7 +131,7 @@
             <span class="lalawigan-badge"><i class="fa-solid fa-location-dot"></i> Batac, Ilocos Norte</span>
             <h4>PhilRice Batac</h4>
             <p class="lalawigan-title">Pangunahing hub ng Department of Agriculture</p>
-            <p>Ang PhilRice Batac (na matatagpuan sa Ilocos Norte) ang pangunahing hub ng Department of Agriculture para sa demonstrasyon at pagpapalaganap ng hybrid rice seed technology, pati na rin ang mga proyektong pangklima tulad ng Solar-Powered Irrigation Systems (SPIS) upang matulungan ang mga magsasaka sa panahon ng tagtuyot o El Niño.</p>
+            <p>Ang Department of Agriculture–PhilRice Batac sa Batac City, Ilocos Norte ay isang mahalagang research and demonstration station ng Department of Agriculture para sa pagpapaunlad, demonstrasyon, at pagpapalaganap ng hybrid rice seed technology. Sinusuportahan din nito ang mga climate-resilient na teknolohiya, kabilang ang solar-powered irrigation systems, upang matulungan ang mga magsasaka na pamahalaan ang limitadong suplay ng tubig sa panahon ng tagtuyot o El Niño</p>
             <div class="chip-list">
               <span class="chip">Hybrid Rice Seed Technology</span>
               <span class="chip">Solar-Powered Irrigation Systems (SPIS)</span>
@@ -131,10 +169,71 @@
     </section>
   </main>
 
+  <!-- Lightbox para sa mga larawan -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pinalaking larawan" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Isara"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Nakaraang larawan"><i class="fa-solid fa-chevron-left"></i></button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption>
+        <p id="lbDesc"></p>
+        <span class="lb-count" id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Susunod na larawan"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
 
+  <script>
+    (function () {
+      var triggers = Array.prototype.slice.call(document.querySelectorAll('.image-trigger'));
+      var box = document.getElementById('lightbox');
+      var img = document.getElementById('lbImg');
+      var desc = document.getElementById('lbDesc');
+      var count = document.getElementById('lbCount');
+      var closeBtn = document.getElementById('lbClose');
+      var prevBtn = document.getElementById('lbPrev');
+      var nextBtn = document.getElementById('lbNext');
+      var source = document.getElementById('galleryDescription');
+      var current = 0, lastFocus = null;
+
+      function show(i) {
+        current = (i + triggers.length) % triggers.length;
+        var thumb = triggers[current].querySelector('img');
+        img.src = thumb.getAttribute('src');
+        img.alt = thumb.alt;
+        desc.textContent = source.textContent;
+        count.textContent = (current + 1) + ' / ' + triggers.length;
+      }
+      function open(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function close() {
+        box.hidden = true;
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+
+      triggers.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', function () { show(current - 1); });
+      nextBtn.addEventListener('click', function () { show(current + 1); });
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
