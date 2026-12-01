@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laro - Proyektong Pangwika</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Google Translate: isalin ang buong pahina -->
+  <div class="translate-bar">
+    <div class="translate-inner">
+      <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fa-solid fa-wheat-awn logo-icon"></i>
+      <span>Proyektong Pangwika</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Pangunahing Pahina</a>
+      <a href="mga-larang.html">Mga Larang</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="laro.html" class="active">Laro</a>
+      <a href="huling-pahina.html">Huling Pahina</a>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <div>
+          <h2 class="card-title">Laro</h2>
+          <p class="card-subtitle"></p>
+        </div>
+      </div>
+
+      <!-- Pinoy Henyo: Pagay Edition (isang manlalaro) -->
+      <div class="henyo" id="henyo">
+
+        <!-- 1. Setup -->
+        <section class="henyo-screen" id="henyoStart">
+          <div class="henyo-title">
+            <span class="henyo-badge"><i class="fa-solid fa-wheat-awn"></i> <span translate="no" class="notranslate">Pagay</span> Edition</span>
+            <h3>Pinoy Henyo</h3>
+            <p>Hulaan ang itinagong salita sa pamamagitan ng mga tanong na sasagutin ng laro ng &ldquo;Oo&rdquo;, &ldquo;Hindi&rdquo;, o &ldquo;Pwede&rdquo;, batay sa nilalaman ng website.</p>
+          </div>
+
+          <ol class="henyo-rules">
+            <li><span>1</span> May itinatagong salita ang laro mula sa website: mga salita para sa palay, mga larang, at kahalagahan ng <span translate="no" class="notranslate">pagay</span>.</li>
+            <li><span>2</span> Pumili sa <strong>10 tanong</strong>. Ang sagot ay batay lamang sa nilalaman ng website: <strong>Oo</strong> kung nakasaad dito, <strong>Pwede</strong> kung bahagya o kaugnay lang, at <strong>Hindi</strong> kung hindi nakasaad o hindi ayon dito.</li>
+            <li><span>3</span> I-type ang hula mo. Mali ang hula: <strong>&minus;5 segundo</strong>. Pindutin ang <strong>Pahiwatig</strong> kung kailangan ng tulong. (&minus;10 segundo).</li>
+            <li><span>4</span> Hulaan ang 10 salita bago maubos ang oras. Iba-iba ang mga salita sa bawat laro.</li>
+          </ol>
+
+          <div class="henyo-options">
+            <div class="henyo-option-group" role="group" aria-label="Pumili ng oras">
+              <h4>Oras</h4>
+              <div class="henyo-chips">
+                <button type="button" class="henyo-chip" data-secs="120" aria-pressed="false">2:00</button>
+                <button type="button" class="henyo-chip active" data-secs="180" aria-pressed="true">3:00</button>
+                <button type="button" class="henyo-chip" data-secs="300" aria-pressed="false">5:00</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="henyo-btn henyo-btn-primary henyo-btn-big" id="henyoGo"><i class="fa-solid fa-play"></i> Simulan</button>
+        </section>
+
+        <!-- 2. Bilang bago magsimula -->
+        <section class="henyo-screen henyo-center" id="henyoCount" hidden>
+          <p class="henyo-count-note">Handa ka na? Magsisimula na ang laro!</p>
+          <div class="henyo-count-num" id="henyoCountNum" aria-live="assertive">3</div>
+        </section>
+
+        <!-- 3. Laro -->
+        <section class="henyo-screen" id="henyoPlay" hidden>
+          <div class="henyo-bar">
+            <div class="henyo-stat"><i class="fa-regular fa-clock"></i> <strong id="henyoTime">3:00</strong></div>
+            <div class="henyo-stat"><i class="fa-solid fa-star"></i> Puntos: <strong id="henyoScore">0</strong></div>
+            <button type="button" class="henyo-link" id="henyoStop">Itigil</button>
+          </div>
+          <div class="henyo-timer"><div class="henyo-timer-fill" id="henyoTimerFill"></div></div>
+
+          <div class="henyo-card-frame" id="henyoCardFrame">
+            <div class="henyo-card">
+              <div class="henyo-letters notranslate" id="henyoLetters" translate="no" aria-label="Itinagong salita"></div>
+              <div class="henyo-tools">
+                <button type="button" class="henyo-mini" id="henyoHint"><i class="fa-regular fa-lightbulb"></i> Pahiwatig <small>(&minus;10s)</small></button>
+                <button type="button" class="henyo-mini" id="henyoSkip"><i class="fa-solid fa-forward"></i> Laktawan</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="henyo-guess" id="henyoForm" autocomplete="off">
+            <label class="sr-only" for="henyoInput">Ang hula mo</label>
+            <input type="text" id="henyoInput" placeholder="I-type ang hula mo dito&hellip;" autocapitalize="off" spellcheck="false">
+            <button type="submit" class="henyo-btn henyo-btn-primary" id="henyoGuessBtn"><i class="fa-solid fa-check"></i> Hulaan</button>
+          </form>
+          <p class="henyo-feedback" id="henyoFeedback" aria-live="polite"></p>
+
+          <div class="henyo-questions">
+            <h4>Magtanong <span id="henyoAsked">(0)</span></h4>
+            <div class="henyo-qgrid" id="henyoQuestions"></div>
+          </div>
+        </section>
+
+        <!-- 4. Resulta -->
+        <section class="henyo-screen" id="henyoEnd" hidden>
+          <div class="henyo-title">
+            <span class="henyo-badge"><i class="fa-solid fa-flag-checkered"></i> Tapos na ang laro!</span>
+            <div class="henyo-final"><strong id="henyoFinal">0</strong><span id="henyoFinalLabel">salita ang nahulaan</span></div>
+          </div>
+          <div class="henyo-results">
+            <div class="henyo-result-col" id="henyoRightBox">
+              <h4><i class="fa-solid fa-circle-check"></i> Mga nahulaan</h4>
+              <ul id="henyoRightList"></ul>
+            </div>
+            <div class="henyo-result-col skipped" id="henyoSkipBox">
+              <h4><i class="fa-solid fa-forward"></i> Mga nilaktawan</h4>
+              <ul id="henyoSkipList"></ul>
+            </div>
+          </div>
+          <div class="henyo-actions">
+            <button type="button" class="henyo-btn henyo-btn-skip" id="henyoBack"><i class="fa-solid fa-gear"></i> Baguhin ang setup</button>
+            <button type="button" class="henyo-btn henyo-btn-primary" id="henyoAgain"><i class="fa-solid fa-rotate-right"></i> Maglaro muli</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
+  </footer>
+
+  <script>
+    (function () {
+      /* ==========================================================
+         MGA SALITA
+         w = salitang huhulaan, f = kaalaman na ipapakita pagkatapos,
+         alt = ibang tanggap na baybay o sagot (opsyonal).
+         ========================================================== */
+      /* Pantulong: huwag isalin ng Google Translate ang mga salita para sa palay */
+      var NT_RE = /\b(Libon Paroy Festival|Pagay Festival|Page \/ Paguy|Paley \/ Pey|Pagay|Paroy|Paguy|Page|Ilik|Pasi|Tipasi|Paeay|Ilao|Paley|Pey|Halay|Salidummay|Oggayam|pajay|managtaoag)\b/gi;
+      function nt(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(NT_RE, '<span translate="no" class="notranslate">$1</span>');
+      }
+
+      /* Lahat ng salita, tanong, at sagot dito ay hango sa mga nilalaman ng website
+         (Etimolohiya, Mapa, Mga Larang, at Pangunahing Pahina).
+         cat = bahagi ng website, alt = ibang tanggap na sagot, f = kaalamang hango sa website. */
+      var WORDS = [
+        { w: "Pagay", cat: "Salita para sa Palay", alt: [], f: "Salitang Ilokano para sa palay na may ipa o balat pa. Ayon sa Austronesian Comparative Dictionary, nagmula ito sa sinaunang Austronesyong “pajay” na nangangahulugang “rice in the field, rice plant”." },
+        { w: "Paroy", cat: "Salita para sa Palay", alt: [], f: "Salitang Bikol. Mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay, at ipinagdiriwang ang Libon Paroy Festival bilang pasasalamat sa masaganang ani." },
+        { w: "Page / Paguy", cat: "Salita para sa Palay", alt: ["page", "paguy"], f: "Salitang Ifugao. May dokumentadong ugnayan ang tradisyonal na palay sa mga ritwal sa iba’t ibang bahagi ng siklong agrikultural." },
+        { w: "Ilik", cat: "Salita para sa Palay", alt: [], f: "Salitang Pangasinan para sa butil ng palay pagkatapos anihin pero bago bayuhan. Bahagi ito ng ritwal na managtaoag, kung saan ang hugis ng mga butil sa tubig ay ginagamit sa panghuhula." },
+        { w: "Pasi", cat: "Salita para sa Palay", alt: [], f: "Salitang Cebuano/Bisaya para sa naliligaw o natitirang butil ng palay na may balat pa at aksidenteng nahalo sa bigas." },
+        { w: "Tipasi", cat: "Salita para sa Palay", alt: [], f: "Salitang Cebuano para sa palay na may ipa o balat. Ginagamit din ito sa pangmamaliit ng taong hindi mahalaga kumpara sa mas makapangyarihan." },
+        { w: "Paeay", cat: "Salita para sa Palay", alt: [], f: "Salitang Aklanon para sa palay o butil ng palay na hindi pa binubuhat. Makikita rin ito sa kanilang mga bugtong at tradisyonal na panitikan." },
+        { w: "Ilao", cat: "Salita para sa Palay", alt: [], f: "Salitang Maranao mula sa Lanao del Sur. Ipinapakita nito ang mahalagang papel ng agrikultura at palayan sa kulturang Maranao." },
+        { w: "Paley / Pey", cat: "Salita para sa Palay", alt: ["paley", "pey"], f: "Salitang Yakan. Simbolo ito ng kultura at identidad ng mga Yakan at makikita rin sa kanilang tradisyonal na tela at paniniwala." },
+        { w: "Halay", cat: "Salita para sa Palay", alt: [], f: "Salitang T’boli. Konektado ito sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli." },
+        { w: "Oyster Mushroom", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["kabute", "mushroom", "oyster"], f: "Sa Pasuquin, Ilocos Norte, ginagamit ng mga magsasaka ang natitirang dayami ng pagay sa pagpapalaki ng oyster mushroom bilang dagdag-kabuhayan." },
+        { w: "Dayami", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["straw"], f: "Natitirang dayami ng pagay na ginagamit ng mga magsasaka sa Pasuquin, Ilocos Norte sa pagpapalaki ng oyster mushroom." },
+        { w: "PhilRice Batac", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["philrice", "batac"], f: "Research and demonstration station ng Department of Agriculture sa Batac City, Ilocos Norte para sa hybrid rice seed technology at mga climate-resilient na teknolohiya tulad ng solar-powered irrigation systems." },
+        { w: "Ilocos Norte", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: [], f: "Umabot sa 47,806.50 metriko tonelada ang produksyon ng pagay sa Ilocos Norte noong 2024 ayon sa PSA, samantalang 30,609.00 MT naman sa Ilocos Sur." },
+        { w: "Pagay Festival", cat: "Kahalagahan sa Kulturang Kinabibilangan", alt: ["festival ng pagay"], f: "Pista sa Alicia, Isabela na sumisimbolo sa kasipagan ng mga magsasaka at nagbibigay-galang sa pagay bilang mahalagang parte ng pamumuhay." },
+        { w: "Salidummay", cat: "Larang: Kapaligiran at Kalikasan", alt: ["salidumay"], f: "Prominenteng grupo na ang kanta ay tungkol sa kahalagahan ng pagay at ng mga tao, gamit ang tradisyonal na oggayam (chant) ng Kalinga." },
+        { w: "Kanin", cat: "Larang: Kalusugan", alt: [], f: "Staple food ng mga Pilipino. Ayon sa 2018–2019 ENNS ng DOST-FNRI, mahigit 95.3% ang kumakain nito araw-araw, at ayon sa NNC, naglalaman ito ng kalahati ng calories na kailangan ng katawan." },
+        { w: "Bayanihan", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: [], f: "Ayon kay Reynaldo Ilumin (2025), kasama sa malalim na kahulugan ng pagtatanim ng pagay para sa mga Ilokano ang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan." }
+      ];
+
+      /* 10 TANONG. yes = \u201cOo\u201d (nakasaad sa website), maybe = \u201cPwede\u201d (bahagya o kaugnay lang),
+         lahat ng iba pa = \u201cHindi\u201d (hindi nakasaad o hindi ayon sa website). */
+      var QUESTIONS = [
+        { t: "Ito ba ay mula sa bahaging “Kahalagahan ng Pagay” ng website?", yes: ["Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte", "Pagay Festival", "Bayanihan"], maybe: [] },
+        { t: "Ito ba ay mula sa bahaging “Mga Larang” ng website?", yes: ["Salidummay", "Kanin"], maybe: ["Ilocos Norte"] },
+        { t: "Ito ba ay mula o matatagpuan sa Luzon?", yes: ["Pagay", "Paroy", "Page / Paguy", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Pagay Festival", "Salidummay"] },
+        { t: "Ito ba ay mula o matatagpuan sa Mindanao?", yes: ["Ilao", "Paley / Pey", "Halay"], maybe: [] },
+        { t: "May kaugnayan ba ito sa Rehiyon ng Ilocos?", yes: ["Pagay", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Bayanihan"] },
+        { t: "May kaugnayan ba ito sa ritwal?", yes: ["Page / Paguy", "Ilik", "Halay"], maybe: ["Pagay"] },
+        { t: "May kaugnayan ba ito sa pista o pagdiriwang?", yes: ["Paroy", "Pagay", "Pagay Festival"], maybe: [] },
+        { t: "May kaugnayan ba ito sa pagkain o kabuhayan?", yes: ["Paroy", "Oyster Mushroom", "Dayami", "Kanin"], maybe: ["Pagay", "PhilRice Batac", "Ilocos Norte", "Pagay Festival"] },
+        { t: "Makikita ba ito sa musika, panitikan, o tela?", yes: ["Paeay", "Paley / Pey", "Salidummay"], maybe: [] },
+        { t: "May iba pa ba itong gamit o kahulugan bukod sa pangunahing kahulugan nito?", yes: ["Tipasi", "Ilik", "Dayami"], maybe: [] }
+      ];
+      var ROUND_SIZE = 10;
+
+      var PENALTY_WRONG = 5000, PENALTY_HINT = 10000;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var screens = { start: $('henyoStart'), count: $('henyoCount'), play: $('henyoPlay'), end: $('henyoEnd') };
+      var timeEl = $('henyoTime'), scoreEl = $('henyoScore'), fillEl = $('henyoTimerFill');
+      var lettersEl = $('henyoLetters'), frame = $('henyoCardFrame');
+      var input = $('henyoInput'), feedback = $('henyoFeedback'), qBox = $('henyoQuestions'), askedEl = $('henyoAsked');
+
+      var S = { secs: 180, queue: [], current: null, right: [], skipped: [], endAt: 0, total: 0,
+                tick: 0, running: false, lock: false, cdTimer: 0, fbTimer: 0, nextTimer: 0, revealed: [], asked: 0 };
+      var audio = null;
+
+      function show(name) { Object.keys(screens).forEach(function (k) { screens[k].hidden = (k !== name); }); }
+
+      function beep(freq, ms, type) {
+        try {
+          if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+          var o = audio.createOscillator(), g = audio.createGain();
+          o.type = type || 'sine'; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.15, audio.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + ms / 1000);
+          o.connect(g); g.connect(audio.destination);
+          o.start(); o.stop(audio.currentTime + ms / 1000);
+        } catch (e) { /* walang tunog, ayos lang */ }
+      }
+
+      /* ---------------- setup ---------------- */
+      function bindChips(selector, key, attr, parse) {
+        var chips = document.querySelectorAll(selector);
+        Array.prototype.forEach.call(chips, function (chip) {
+          chip.addEventListener('click', function () {
+            Array.prototype.forEach.call(chips, function (c) {
+              var on = c === chip;
+              c.classList.toggle('active', on);
+              c.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            S[key] = parse(chip.getAttribute(attr));
+          });
+        });
+      }
+      bindChips('[data-secs]', 'secs', 'data-secs', Number);
+
+      function shuffle(a) {
+        a = a.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function norm(s) {
+        return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+      }
+      function fmt(ms) {
+        var s = Math.ceil(ms / 1000), m = Math.floor(s / 60);
+        return m + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+      }
+      function setFeedback(text, cls, ms) {
+        clearTimeout(S.fbTimer);
+        feedback.innerHTML = nt(text);
+        feedback.className = 'henyo-feedback' + (cls ? ' ' + cls : '');
+        if (ms) S.fbTimer = setTimeout(function () { feedback.textContent = ''; feedback.className = 'henyo-feedback'; }, ms);
+      }
+      function penalize(ms) {
+        S.endAt -= ms;
+        timeEl.classList.remove('hit'); void timeEl.offsetWidth; timeEl.classList.add('hit');
+        update();
+      }
+
+      /* ---------------- salita at letra ---------------- */
+      function renderLetters() {
+        var w = S.current.w;
+        lettersEl.innerHTML = '';
+        var group = null, idx = 0;
+        function newGroup() { group = document.createElement('span'); group.className = 'hl-word'; lettersEl.appendChild(group); }
+        newGroup();
+        for (var i = 0; i < w.length; i++) {
+          var ch = w.charAt(i);
+          if (ch === ' ') { newGroup(); continue; }
+          var box = document.createElement('span');
+          if (/[A-Za-z0-9]/.test(ch)) {
+            box.className = 'hl-box' + (S.revealed[i] ? ' on' : '');
+            box.textContent = S.revealed[i] ? ch.toUpperCase() : '';
+          } else {
+            box.className = 'hl-sym'; box.textContent = ch;
+          }
+          group.appendChild(box);
+        }
+      }
+
+      function renderQuestions() {
+        qBox.innerHTML = '';
+        S.asked = 0; askedEl.textContent = '(0)';
+        QUESTIONS.forEach(function (q) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'henyo-q';
+          var t = document.createElement('span'); t.innerHTML = nt(q.t);
+          var a = document.createElement('em'); a.className = 'henyo-ans';
+          b.appendChild(t); b.appendChild(a);
+          b.addEventListener('click', function () {
+            if (S.lock || b.disabled) return;
+            var w = S.current.w, key = q.yes.indexOf(w) > -1 ? 'oo' : (q.maybe.indexOf(w) > -1 ? 'pwede' : 'hindi');
+            a.textContent = key === 'oo' ? 'Oo' : (key === 'pwede' ? 'Pwede' : 'Hindi');
+            b.classList.add('answered', 'ans-' + key);
+            b.disabled = true;
+            S.asked++; askedEl.textContent = '(' + S.asked + ')';
+            beep(key === 'oo' ? 700 : (key === 'pwede' ? 560 : 330), 110);
+          });
+          qBox.appendChild(b);
+        });
+      }
+
+      function nextWord() {
+        if (!S.queue.length) { finish(false, true); return; }
+        S.current = S.queue.pop();
+        S.revealed = [];
+        S.lock = false;
+        input.value = ''; input.disabled = false;
+        $('henyoGuessBtn').disabled = false; $('henyoHint').disabled = false; $('henyoSkip').disabled = false;
+        setFeedback('', '');
+        renderLetters();
+        renderQuestions();
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus();
+      }
+
+      function flash(cls) {
+        frame.classList.remove('flash-ok', 'flash-skip', 'flash-bad');
+        void frame.offsetWidth;
+        frame.classList.add(cls);
+      }
+      function lockUI() {
+        S.lock = true;
+        input.disabled = true;
+        $('henyoGuessBtn').disabled = true; $('henyoHint').disabled = true; $('henyoSkip').disabled = true;
+      }
+
+      /* ---------------- daloy ng laro ---------------- */
+      function start() {
+        clearInterval(S.tick); clearTimeout(S.cdTimer); clearTimeout(S.nextTimer); clearTimeout(S.fbTimer);
+        S.queue = shuffle(WORDS).slice(0, ROUND_SIZE); S.current = null; S.right = []; S.skipped = []; S.running = false;
+        scoreEl.textContent = '0';
+                show('count');
+        var n = 3, num = $('henyoCountNum');
+        num.textContent = n; beep(520, 120);
+        (function step() {
+          S.cdTimer = setTimeout(function () {
+            n--;
+            if (n > 0) { num.textContent = n; beep(520, 120); step(); }
+            else { num.textContent = 'Henyo!'; beep(880, 250); S.cdTimer = setTimeout(begin, 600); }
+          }, 1000);
+        })();
+      }
+
+      function begin() {
+        S.total = S.secs * 1000;
+        S.endAt = Date.now() + S.total;
+        S.running = true;
+        timeEl.textContent = fmt(S.total);
+        fillEl.style.width = '100%';
+        $('henyoPlay').classList.remove('low');
+        show('play');
+        nextWord();
+        S.tick = setInterval(update, 200);
+      }
+
+      function update() {
+        if (!S.running) return;
+        var left = Math.max(0, S.endAt - Date.now());
+        timeEl.textContent = fmt(left);
+        fillEl.style.width = Math.min(100, left / S.total * 100) + '%';
+        $('henyoPlay').classList.toggle('low', left <= 10000);
+        if (left <= 0) finish(true);
+      }
+
+      $('henyoForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!S.running || S.lock) return;
+        var g = norm(input.value);
+        if (!g) return;
+        var ok = [S.current.w].concat(S.current.alt || []).some(function (a) { return norm(a) === g; });
+        if (ok) {
+          S.right.push(S.current);
+          scoreEl.textContent = S.right.length;
+          beep(660, 140); flash('flash-ok'); lockUI();
+          setFeedback('Tama! ' + S.current.w + ' \u2013 ' + S.current.f, 'ok');
+          S.nextTimer = setTimeout(function () { if (S.running) nextWord(); }, 1700);
+        } else {
+          beep(200, 220, 'square'); flash('flash-bad');
+          setFeedback('Mali ang hula. \u22125 segundo', 'bad', 2200);
+          input.select();
+          penalize(PENALTY_WRONG);
+        }
+      });
+
+      $('henyoHint').addEventListener('click', function () {
+        if (!S.running || S.lock) return;
+        var w = S.current.w, hidden = [];
+        for (var i = 0; i < w.length; i++) if (/[A-Za-z0-9]/.test(w.charAt(i)) && !S.revealed[i]) hidden.push(i);
+        if (hidden.length <= 1) { setFeedback('Isang titik na lang ang natitira. Hulaan mo na!', '', 2200); return; }
+        S.revealed[hidden[Math.floor(Math.random() * hidden.length)]] = true;
+        renderLetters();
+        beep(600, 120);
+        setFeedback('Isang titik ang ibinunyag. \u221210 segundo', 'bad', 1800);
+        penalize(PENALTY_HINT);
+      });
+
+      $('henyoSkip').addEventListener('click', function () {
+        if (!S.running || S.lock) return;
+        S.skipped.push(S.current);
+        flash('flash-skip'); lockUI();
+        setFeedback('Ang sagot ay: ' + S.current.w, '');
+        S.nextTimer = setTimeout(function () { if (S.running) nextWord(); }, 1500);
+      });
+
+      function fillList(ul, items) {
+        ul.innerHTML = '';
+        if (!items.length) {
+          var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Wala';
+          ul.appendChild(li); return;
+        }
+        items.forEach(function (it) {
+          var li = document.createElement('li');
+          var b = document.createElement('strong'); b.innerHTML = nt(it.w);
+          var p = document.createElement('span'); p.innerHTML = nt(it.f);
+          li.appendChild(b); li.appendChild(p); ul.appendChild(li);
+        });
+      }
+
+      function finish(timeUp, allDone) {
+        if (!S.running) return;
+        S.running = false;
+        clearInterval(S.tick); clearTimeout(S.nextTimer); clearTimeout(S.fbTimer);
+        if (timeUp) beep(200, 600, 'sawtooth');
+        var n = S.right.length;
+        $('henyoFinal').textContent = n;
+        $('henyoFinalLabel').textContent = 'sa ' + ROUND_SIZE + ' salita ang nahulaan';
+        fillList($('henyoRightList'), S.right);
+        fillList($('henyoSkipList'), S.skipped);
+        show('end');
+      }
+
+      $('henyoGo').addEventListener('click', start);
+      $('henyoAgain').addEventListener('click', start);
+      $('henyoBack').addEventListener('click', function () { show('start'); });
+      $('henyoStop').addEventListener('click', function () { finish(false); });
+    })();
+  </script>
+  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tl',
+        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
