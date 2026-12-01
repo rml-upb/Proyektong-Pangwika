@@ -14,6 +14,14 @@
 </head>
 <body>
 
+  <!-- Google Translate: isalin ang buong pahina -->
+  <div class="translate-bar">
+    <div class="translate-inner">
+      <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+
   <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
@@ -22,11 +30,10 @@
     </a>
     <nav class="nav-links">
       <a href="index.html">Pangunahing Pahina</a>
-      <a href="tab2.html">Etimolohiya</a>
-      <a href="tab3.html" class="active">Mga Larang</a>
-      <a href="tab4.html">Mapa</a>
-      <a href="tab5.html">Laro</a>
-      <a href="tab6.html">Mga Kasapi</a>
+      <a href="mga-larang.html" class="active">Mga Larang</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="laro.html">Laro</a>
+      <a href="huling-pahina.html">Huling Pahina</a>
     </nav>
   </header>
 
@@ -76,16 +83,12 @@
             <span class="lalawigan-badge"><i class="fa-solid fa-trophy"></i> Top Rice-Producing Province</span>
             <h4>Pangasinan</h4>
             <p class="lalawigan-title">&ldquo;Rice Granary&rdquo; ng Region I at kabilang sa Top Rice Producing Provinces</p>
-            <p>Sa opisyal na datos ng PSA, ang Pangasinan ay parehong pinakamalaking producer ng palay sa Region I (nag-aambag ng humigit-kumulang 50% hanggang 60% ng kabuuang ani ng rehiyon) at palagiang kabilang sa Top 5 Rice-Producing Provinces sa buong Pilipinas kasama ang Nueva Ecija, Isabela, Cagayan, at Tarlac.</p>
+            <p>Sa opisyal na datos ng PSA, ang Pangasinan ang pinakamalaking producer ng palay sa Ilocos Region, na nag-aambag ng 59.7 porsiyento ng kabuuang ani ng rehiyon noong ikaapat na quarter ng 2024. Isa rin ito sa mga nangungunang rice-producing provinces ng Pilipinas, kasama ang Nueva Ecija at Isabela.</p>
 
             <div class="stat-row">
               <div class="stat-box">
                 <strong>50&ndash;60%</strong>
                 <span>ng kabuuang ani ng palay sa Region I</span>
-              </div>
-              <div class="stat-box">
-                <strong>Top 5</strong>
-                <span>sa buong Pilipinas</span>
               </div>
             </div>
 
@@ -93,8 +96,6 @@
               <span class="chip highlight">Pangasinan</span>
               <span class="chip">Nueva Ecija</span>
               <span class="chip">Isabela</span>
-              <span class="chip">Cagayan</span>
-              <span class="chip">Tarlac</span>
             </div>
             <p class="source-note"><i class="fa-solid fa-landmark"></i> Pinagmulan ng datos: PSA</p>
           </article>
@@ -136,26 +137,26 @@
         <div class="song-banner">
           <div class="song-icon"><i class="fa-solid fa-music"></i></div>
           <div>
-            <h4>Salidummay</h4>
-            <span>Prominenteng grupo &bull; Oggayam (chant) ng Kalinga</span>
+            <h4><span translate="no" class="notranslate">Salidummay</span></h4>
+            <span>Prominenteng grupo &bull; <span translate="no" class="notranslate">Oggayam</span> (chant) ng Kalinga</span>
           </div>
         </div>
 
         <div class="detail-quote">
           <i class="fa-solid fa-quote-right quote-mark"></i>
-          <p>Ang kanta ng prominenteng grupong Salidummay ay tungkol sa kahalagahan ng pagay at ng mga tao. Ginagamit ng kanta ang tradisyonal na oggayam (o chant) ng Kalinga upang ilarawan ang epekto ng mga kilos at galaw ng mga tao sa pagay at ang pagtubo nito.</p>
+          <p>Ang kanta ng prominenteng grupong <span translate="no" class="notranslate">Salidummay</span> ay tungkol sa kahalagahan ng <span translate="no" class="notranslate">pagay</span> at ng mga tao. Ginagamit ng kanta ang tradisyonal na <span translate="no" class="notranslate">oggayam</span> (o chant) ng Kalinga upang ilarawan ang epekto ng mga kilos at galaw ng mga tao sa <span translate="no" class="notranslate">pagay</span> at ang pagtubo nito.</p>
         </div>
 
         <div class="contrast-grid">
           <div class="contrast-card lanta">
             <div class="contrast-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <h5>Kapag hindi inaalagaan ang pagay</h5>
+            <h5>Kapag hindi inaalagaan ang <span translate="no" class="notranslate">pagay</span></h5>
             <p>Nalalanta ito.</p>
           </div>
           <div class="contrast-card sagana">
             <div class="contrast-icon"><i class="fa-solid fa-seedling"></i></div>
             <h5>Kapag inaalagaan ang lupain</h5>
-            <p>Sa lupaing kinatutubuan ng pagay, masagana ang ani rito.</p>
+            <p>Sa lupaing kinatutubuan ng <span translate="no" class="notranslate">pagay</span>, masagana ang ani rito.</p>
           </div>
         </div>
       </div>
@@ -216,5 +217,17 @@
       });
     })();
   </script>
+  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tl',
+        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
