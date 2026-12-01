@@ -14,6 +14,14 @@
 </head>
 <body>
 
+  <!-- Google Translate: isalin ang buong pahina -->
+  <div class="translate-bar">
+    <div class="translate-inner">
+      <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+
   <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
@@ -22,11 +30,10 @@
     </a>
     <nav class="nav-links">
       <a href="index.html" class="active">Pangunahing Pahina</a>
-      <a href="tab2.html">Etimolohiya</a>
-      <a href="tab3.html">Mga Larang</a>
-      <a href="tab4.html">Mapa</a>
-      <a href="tab5.html">Laro</a>
-      <a href="tab6.html">Mga Kasapi</a>
+      <a href="mga-larang.html">Mga Larang</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="laro.html">Laro</a>
+      <a href="huling-pahina.html">Huling Pahina</a>
     </nav>
   </header>
 
@@ -36,7 +43,7 @@
       <i class="fa-solid fa-seedling"></i>
       <span>Wikang Filipino at mga Katutubong Wika sa Pilipinas</span>
     </div>
-    <h1>Proyektong Pangwika: Pagay</h1>
+    <h1>Proyektong Pangwika: <span translate="no" class="notranslate">Pagay</span></h1>
     <p>Ang websayt na ito ay naglalayon na makapaghatid ng kaalaman patungkol sa katutubong wika ng Pilipinas. Dito ay matututunan ang kahalagahan ng wika at ng kulturang kinabibilangan nito. Maipapakita rin ang impluwensiya nito sa iba't ibang larang.</p>
   </section>
 
@@ -77,14 +84,30 @@
         </figure>
       </div>
       <!-- Iisang paglalarawan para sa tatlong larawan: palitan ang teksto sa ibaba -->
-      <p class="gallery-description" id="galleryDescription">Ang pagay o "unhusked rice" sa ilokano ay isang mahalagang bahagi ng kultura at agrikultura ng mga taga-Ilocos at mga lugar kung saan sinasalita ang ilokano.</p>
+      <p class="gallery-description" id="galleryDescription">Ang <span translate="no" class="notranslate">pagay</span> o "unhusked rice" sa ilokano ay isang mahalagang bahagi ng kultura at agrikultura ng mga taga-Ilocos at mga lugar kung saan sinasalita ang ilokano.</p>
+
+      <!-- Pinagmulan at Kahulugan ng PAGAY (mula sa dating tab na Etimolohiya) -->
+      <div class="word-card gallery-word">
+        <span class="word-tag">Katutubong Salita</span>
+        <h3 class="word-title"><span translate="no" class="notranslate">PAGAY</span></h3>
+        <div class="word-info-grid">
+          <div class="word-info-item">
+            <h4><i class="fa-solid fa-seedling"></i> Pinagmulan</h4>
+            <p>Ang salitang "<span translate="no" class="notranslate">pagay</span>" ay nagmula sa wikang Ilokano. Ayon sa Austronesian Comparative Dictionary, ito ay maiuugnay sa sinaunang anyo ng Austronesyo na "<span translate="no" class="notranslate">pajay</span>" na nangangahulugang "rice in the field, rice plant"</p>
+          </div>
+          <div class="word-info-item">
+            <h4><i class="fa-solid fa-book-open"></i> Kahulugan</h4>
+            <p>ito ay isang salitang ilokano para sa rice (unhusked), or palay na may ipa or balat pa.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card">
       <div class="card-header">
         <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
         <div>
-          <h2 class="card-title">Ang Kahalagahan ng Pagay sa Rehiyon ng Ilocos at sa Kulturang Kinabibilangan</h2>
+          <h2 class="card-title">Ang Kahalagahan ng <span translate="no" class="notranslate">Pagay</span> sa Rehiyon ng Ilocos at sa Kulturang Kinabibilangan</h2>
           <p class="card-subtitle"></p>
         </div>
       </div>
@@ -96,8 +119,8 @@
         <!-- Produksyon ng Pagay (PSA 2024) -->
         <div class="production-card">
           <span class="lalawigan-badge"><i class="fa-solid fa-chart-column"></i> PSA 2024</span>
-          <h4 class="production-title">Produksyon ng Pagay</h4>
-          <p>Ayon sa Philippine Statistics Authority (PSA) noong 2024, ang produksyon ng pagay sa Ilocos Norte ay umabot ng 47,806.50 metriko tonelada, samantalang sa Ilocos Sur ay umabot ng 30,609.00 metriko tonelada.</p>
+          <h4 class="production-title">Produksyon ng <span translate="no" class="notranslate">Pagay</span></h4>
+          <p>Ayon sa Philippine Statistics Authority (PSA) noong 2024, ang produksyon ng <span translate="no" class="notranslate">pagay</span> sa Ilocos Norte ay umabot ng 47,806.50 metriko tonelada, samantalang sa Ilocos Sur ay umabot ng 30,609.00 metriko tonelada.</p>
 
           <div class="bar-row">
             <div class="bar-label"><span>Ilocos Norte</span><strong>47,806.50 MT</strong></div>
@@ -117,7 +140,7 @@
             <span class="lalawigan-badge"><i class="fa-solid fa-location-dot"></i> Pasuquin, Ilocos Norte</span>
             <h4>Dayami ng Palay at Oyster Mushroom</h4>
             <p class="lalawigan-title">Dagdag-kabuhayan mula sa natitirang dayami</p>
-            <p>Sa Pasuquin, Ilocos Norte ginagamit ng mga magsasaka ang natitirang dayami ng pagay sa pagpapalaki ng oyster mushroom na nakakatulong bilang dagdag sa kabuhayan ng mga taga-Ilocos.</p>
+            <p>Sa Pasuquin, Ilocos Norte ginagamit ng mga magsasaka ang natitirang dayami ng <span translate="no" class="notranslate">pagay</span> sa pagpapalaki ng oyster mushroom na nakakatulong bilang dagdag sa kabuhayan ng mga taga-Ilocos.</p>
             <div class="chip-list">
               <span class="chip">Dayami</span>
               <span class="chip">Oyster Mushroom</span>
@@ -143,7 +166,7 @@
         <!-- Reynaldo Ilumin (2025) -->
         <div class="detail-quote">
           <i class="fa-solid fa-quote-right quote-mark"></i>
-          <p>Batay sa pag-aaral ni Reynaldo Ilumin (2025), ang pagtatanim ng pagay ay hindi lamang simpleng gawain upang mabuhay para sa mga Ilokano, mayroon silang malawak at malalim na pagpapakahulugan patungkol dito. Tinuturing nila ito bilang isang buhay na tradisyon na naglalaman ng kanilang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan.</p>
+          <p>Batay sa pag-aaral ni Reynaldo Ilumin (2025), ang pagtatanim ng <span translate="no" class="notranslate">pagay</span> ay hindi lamang simpleng gawain upang mabuhay para sa mga Ilokano, mayroon silang malawak at malalim na pagpapakahulugan patungkol dito. Tinuturing nila ito bilang isang buhay na tradisyon na naglalaman ng kanilang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan.</p>
           <div class="chip-list">
             <span class="chip highlight">Pagkakakilanlan</span>
             <span class="chip highlight">Bayanihan</span>
@@ -160,9 +183,9 @@
         <div class="festival-banner">
           <div class="festival-icon"><i class="fa-solid fa-sun"></i></div>
           <div>
-            <h4>Pagay Festival</h4>
+            <h4><span translate="no" class="notranslate">Pagay Festival</span></h4>
             <p class="festival-place"><i class="fa-solid fa-location-dot"></i> Alicia, Isabela</p>
-            <p class="festival-text">Pagbibigay simbolo sa kasipagan ng mga magsasaka at pagbibigay galang sa pagay bilang mahalagang parte ng pamumuhay.</p>
+            <p class="festival-text">Pagbibigay simbolo sa kasipagan ng mga magsasaka at pagbibigay galang sa <span translate="no" class="notranslate">pagay</span> bilang mahalagang parte ng pamumuhay.</p>
           </div>
         </div>
       </div>
@@ -235,5 +258,17 @@
       });
     })();
   </script>
+  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tl',
+        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
