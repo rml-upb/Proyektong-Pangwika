@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huling Pahina - Proyektong Pangwika</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Google Translate: isalin ang buong pahina -->
+  <div class="translate-bar">
+    <div class="translate-inner">
+      <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fa-solid fa-wheat-awn logo-icon"></i>
+      <span>Proyektong Pangwika</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Pangunahing Pahina</a>
+      <a href="mga-larang.html">Mga Larang</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="laro.html">Laro</a>
+      <a href="huling-pahina.html" class="active">Huling Pahina</a>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Card para sa mga Sanggunian -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+        <div>
+          <h2 class="card-title">Mga Sanggunian</h2>
+          <p class="card-subtitle">Chicago Manual of Style, 17th Edition</p>
+        </div>
+      </div>
+
+      <!-- Aklat ng mga Sanggunian. Nakaayos nang alpabetiko (Chicago, 17th ed.).
+           Para magdagdag ng sanggunian, maglagay ng bagong <li class="ref-item"> sa isang pahina. -->
+      <div class="book-wrap notranslate" translate="no">
+        <div class="book-stage" id="bookStage" tabindex="0" aria-label="Aklat ng mga sanggunian. Gamitin ang kaliwa at kanang arrow key upang magpalit ng pahina.">
+          <div class="book closed-front" id="book">
+          <!-- Pabalat -->
+          <div class="leaf">
+            <div class="face front cover" role="button" tabindex="0" aria-label="Buksan ang aklat ng mga sanggunian">
+              <div class="cover-frame">
+                <i class="fa-solid fa-wheat-awn cover-icon"></i>
+                <h3 class="cover-title">Mga Sanggunian</h3>
+                <span class="cover-hint">Pindutin upang buksan</span>
+              </div>
+            </div>
+            <div class="face back endpaper">
+              <div class="endpaper-inner">
+                <i class="fa-solid fa-book-open"></i>
+                <h4>Talaan ng mga Sanggunian</h4>
+                <p>Chicago Manual of Style, 17th Edition</p>
+              </div>
+            </div>
+          </div>
+          <!-- Dahon 1: Pahina 1 at 2 -->
+          <div class="leaf">
+            <div class="face front">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Blust, Robert, Stephen Trussel, Alexander D. Smith, and Robert Forkel, eds. “*pajay.” In <em>Austronesian Comparative Dictionary Online</em>. Version 2026.10. Accessed November 29, 2026. <a href="https://acd.clld.org/cognatesets/30474#4/7.54/121.12" target="_blank" rel="noopener noreferrer">https://acd.clld.org/cognatesets/30474#4/7.54/121.12</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">Department of Agriculture–Philippine Rice Research Institute. “Production of F1 Hybrid Rice Seeds Amplified.” September 11, 2023. <a href="https://www.philrice.gov.ph/production-of-f1-hybrid-rice-seeds-amplified/" target="_blank" rel="noopener noreferrer">https://www.philrice.gov.ph/production-of-f1-hybrid-rice-seeds-amplified/</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">1</span>
+            </div>
+            <div class="face back">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Department of Linguistics, University of the Philippines Diliman. “Rosario Highlights Concept of ‘Gawat’ in Pangasinan Rice Culture.” June 19, 2025. <a href="https://linguistics.upd.edu.ph/news/rosario-highlights-concept-of-gawat-in-pangasinan-rice-culture/" target="_blank" rel="noopener noreferrer">https://linguistics.upd.edu.ph/news/rosario-highlights-concept-of-gawat-in-pangasinan-rice-culture/</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">Farmonaut Research &amp; Content Team. “Agriculture in Filipino: Hamon at Oportunidad 2025.” Farmonaut, September 23, 2025. Updated September 26, 2026. Accessed November 29, 2026. <a href="https://farmonaut.com/asia/agriculture-in-filipino-hamon-at-oportunidad-2025" target="_blank" rel="noopener noreferrer">https://farmonaut.com/asia/agriculture-in-filipino-hamon-at-oportunidad-2025</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">2</span>
+            </div>
+          </div>
+          <!-- Dahon 2: Pahina 3 at 4 -->
+          <div class="leaf">
+            <div class="face front">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Ilumin, Reynaldo J. “The Seeds of Tradition: The Socio-Cultural Language of Ilocano Rice Farming.” <em>International Journal of Research and Innovation in Social Science</em> 9, no. 7 (2025): 2743–81. <a href="https://doi.org/10.47772/IJRISS.2025.907000232" target="_blank" rel="noopener noreferrer">https://doi.org/10.47772/IJRISS.2025.907000232</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">McKaughan, Howard P., and Batua A. Macaraya. <em>A Maranao Dictionary</em>. Honolulu: University of Hawaii, 1967. ERIC Document ED 013 450. <a href="https://zorc.net/RDZorc/MARANAO/Maranao-Dictionay=ERIC_ED013450.pdf" target="_blank" rel="noopener noreferrer">https://zorc.net/RDZorc/MARANAO/Maranao-Dictionay=ERIC_ED013450.pdf</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">3</span>
+            </div>
+            <div class="face back">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">National Library of the Philippines. Monograph. 1994. PDF. Accessed November 29, 2026. <a href="https://nlpdl.nlp.gov.ph/CC01/monographs/1994/NLP00VM052mcd/v1/v3.pdf" target="_blank" rel="noopener noreferrer">https://nlpdl.nlp.gov.ph/CC01/monographs/1994/NLP00VM052mcd/v1/v3.pdf</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">National Nutrition Council. “The Importance of Rice to Filipinos’ Lives.” May 13, 2025. <a href="https://nnc.gov.ph/mindanao-region/the-importance-of-rice-to-filipinos-lives/" target="_blank" rel="noopener noreferrer">https://nnc.gov.ph/mindanao-region/the-importance-of-rice-to-filipinos-lives/</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">4</span>
+            </div>
+          </div>
+          <!-- Dahon 3: Pahina 5 at 6 -->
+          <div class="leaf">
+            <div class="face front">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Partners for Indigenous Knowledge Philippines. “Pagay.” October 22, 2020. Accessed November 29, 2026. <a href="https://pikp.org/2020/10/22/pagay/" target="_blank" rel="noopener noreferrer">https://pikp.org/2020/10/22/pagay/</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">Pasilan, Earl Francis C. “Apuh Ambalang and the Yakan Weaving Tradition.” National Museum of the Philippines, April 1, 2022. <a href="https://www.nationalmuseum.gov.ph/2022/04/01/" target="_blank" rel="noopener noreferrer">https://www.nationalmuseum.gov.ph/2022/04/01/</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">5</span>
+            </div>
+            <div class="face back">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Philippine Rice Research Institute. “Ilocos Norte Farmers Increase Income through Mushroom Cultivation.” PhilRice, April 20, 2023. <a href="https://www.philrice.gov.ph/ilocos-norte-farmers-increase-income-through-mushroom-cultivation/" target="_blank" rel="noopener noreferrer">https://www.philrice.gov.ph/ilocos-norte-farmers-increase-income-through-mushroom-cultivation/</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">Philippine Statistics Authority. “Ilocos Norte’s Palay Production Reaches New Heights with 10.68% Increase in Q3 2024.” Special Release: Palay Production in Ilocos Norte, Third Quarter 2024. December 23, 2024. <a href="https://rsso01.psa.gov.ph/content/ilocos-nortes-palay-production-reaches-new-heights-1068-increase-q3-2024" target="_blank" rel="noopener noreferrer">https://rsso01.psa.gov.ph/content/ilocos-nortes-palay-production-reaches-new-heights-1068-increase-q3-2024</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">6</span>
+            </div>
+          </div>
+          <!-- Dahon 4: Pahina 7 at 8 -->
+          <div class="leaf">
+            <div class="face front">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">Province of Isabela. “Festival.” Official Website of the Province of Isabela. Accessed November 29, 2026. <a href="https://provinceofisabela.gov.ph/tourism/festival/" target="_blank" rel="noopener noreferrer">https://provinceofisabela.gov.ph/tourism/festival/</a>.</span></li>
+                  <li class="ref-item"><span class="ref-text">Sunnex Desk. “Kemini: Celebrating a Bountiful Harvest.” <em>SunStar</em>, August 8, 2015. <a href="https://www.sunstar.com.ph/more-articles/kemini-celebrating-a-bountiful-harvest" target="_blank" rel="noopener noreferrer">https://www.sunstar.com.ph/more-articles/kemini-celebrating-a-bountiful-harvest</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">7</span>
+            </div>
+            <div class="face back">
+              <div class="page-inner">
+                <h5 class="page-head"><i class="fa-solid fa-feather"></i> Sanggunian</h5>
+                <ul class="ref-list">
+                  <li class="ref-item"><span class="ref-text">“Tboli Culture and Education in Mindanao: A Comprehensive Overview.” Studocu, University of New York in Prague. Accessed November 29, 2026. <a href="https://www.studocu.com/cs/document/university-of-new-york-in-prague/principle-of-ethics/tboli-culture-and-education-in-mindanao-a-comprehensive-overview/126436574" target="_blank" rel="noopener noreferrer">https://www.studocu.com/cs/document/university-of-new-york-in-prague/principle-of-ethics/tboli-culture-and-education-in-mindanao-a-comprehensive-overview/126436574</a>.</span></li>
+                </ul>
+              </div>
+              <span class="page-num">8</span>
+            </div>
+          </div>
+          <!-- Likod na Pabalat -->
+          <div class="leaf">
+            <div class="face front endpaper">
+              <div class="endpaper-inner"><i class="fa-solid fa-seedling"></i></div>
+            </div>
+            <div class="face back cover back-cover">
+              <div class="cover-frame">
+                <i class="fa-solid fa-wheat-awn cover-icon"></i>
+                <span class="cover-hint">Proyektong Pangwika</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Isang pahina lang sa maliliit na screen (phone) para makita nang buo ang bawat sanggunian -->
+        <div class="reader" id="reader">
+          <div class="reader-page" id="readerPage"></div>
+        </div>
+
+        <div class="book-controls">
+          <button type="button" class="book-btn" id="bookPrev" aria-label="Nakaraang pahina" disabled><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="book-indicator" id="bookIndicator" aria-live="polite">Pabalat</span>
+          <button type="button" class="book-btn" id="bookNext" aria-label="Susunod na pahina"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mga Kasapi (credits) -->
+    <section class="card card-spaced credits-card">
+      <div class="credits">
+        <span class="credits-kicker"><i class="fa-solid fa-wheat-awn"></i> Proyektong Pangwika: Pagay</span>
+        <h2 class="credits-title">Mga Kasapi ng Pangkat</h2>
+        <div class="credits-rule" aria-hidden="true"></div>
+        <ul class="credits-list notranslate" translate="no">
+          <!-- =====================================================================
+               ILAGAY DITO ANG PANGALAN NG 7 KASAPI.
+               Palitan ang "Pangalan ng Kasapi 1" hanggang "Pangalan ng Kasapi 7"
+               ng buong pangalan. Kopyahin ang isang <li class="credit-name"> kung
+               kailangan pang magdagdag.
+               ===================================================================== -->
+            <li class="credit-name">Richard Jr. M. Lozano</li>
+            <li class="credit-name">Hannah Tolentino</li>
+            <li class="credit-name">Jans Gale Lobendino</li>
+            <li class="credit-name">Hadley Mckaila Asuncion</li>
+            <li class="credit-name">Nicole Andrea Enrile</li>
+            <li class="credit-name">Prince Jemiah Aba</li>
+            <li class="credit-name">Sophia Calajate</li>
+        </ul>
+        <p class="credits-note">Unibersidad ng Pilipinas Baguio</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
+  </footer>
+
+  <script>
+    (function () {
+      var book = document.getElementById('book');
+      var stage = document.getElementById('bookStage');
+      var reader = document.getElementById('reader');
+      var readerPage = document.getElementById('readerPage');
+      var leaves = Array.prototype.slice.call(book.querySelectorAll('.leaf'));
+      var prevBtn = document.getElementById('bookPrev');
+      var nextBtn = document.getElementById('bookNext');
+      var indicator = document.getElementById('bookIndicator');
+      var n = leaves.length;      // kabuuang dahon (kasama ang pabalat)
+      var contentLeaves = n - 2;  // dahong may sanggunian
+      var current = 0;            // bilang ng dahong nakabuklat na (aklat na may 2 pahina)
+      var ri = 0;                 // kasalukuyang pahina sa phone (0 = pabalat)
+      var mq = window.matchMedia('(max-width: 760px)');
+
+      /* ---------- Mga pahina para sa phone (kinopya mula sa aklat) ---------- */
+      var rp = [{ cover: true }];
+      for (var k = 1; k <= contentLeaves; k++) {
+        ['front', 'back'].forEach(function (side, s) {
+          var face = leaves[k].querySelector('.face.' + side);
+          rp.push({ html: face.querySelector('.page-inner').innerHTML, num: face.querySelector('.page-num').textContent });
+        });
+      }
+      var lastR = rp.length - 1;
+
+      function renderReader(dir) {
+        var d = rp[ri];
+        readerPage.className = 'reader-page' + (d.cover ? ' is-cover' : '');
+        if (d.cover) {
+          readerPage.innerHTML = '<div class="reader-cover" role="button" tabindex="0" aria-label="Buksan ang aklat">' +
+            '<div class="cover-frame"><i class="fa-solid fa-wheat-awn cover-icon"></i>' +
+            '<h3 class="cover-title">Mga Sanggunian</h3><span class="cover-hint">Pindutin upang buksan</span></div></div>';
+        } else {
+          readerPage.innerHTML = '<div class="page-inner">' + d.html + '</div><span class="page-num">' + d.num + '</span>';
+        }
+        if (dir) {
+          void readerPage.offsetWidth;
+          readerPage.classList.add(dir > 0 ? 'turn-next' : 'turn-prev');
+        }
+      }
+
+      /* ---------- Mga kontrol ---------- */
+      function label() {
+        if (mq.matches) return ri === 0 ? 'Pabalat' : 'Pahina ' + ri + ' ng ' + lastR;
+        if (current === 0) return 'Pabalat';
+        if (current === n) return 'Likod na Pabalat';
+        var left = current > 1 ? 2 * (current - 1) : null;
+        var right = current <= contentLeaves ? 2 * current - 1 : null;
+        if (left && right) return 'Pahina ' + left + '\u2013' + right;
+        return 'Pahina ' + (left || right);
+      }
+      function updateControls() {
+        var atStart = mq.matches ? ri === 0 : current === 0;
+        var atEnd = mq.matches ? ri === lastR : current === n;
+        prevBtn.disabled = atStart;
+        nextBtn.disabled = atEnd;
+        indicator.textContent = label();
+      }
+
+      function render(prev) {
+        var lo = Math.min(prev, current), hi = Math.max(prev, current);
+        leaves.forEach(function (leaf, i) {
+          leaf.classList.toggle('flipped', i < current);
+          var z = i < current ? i + 1 : n - i;
+          if (i >= lo && i < hi) {
+            leaf.style.zIndex = n + 1;
+            setTimeout(function () { leaf.style.zIndex = z; }, 450);
+          } else {
+            leaf.style.zIndex = z;
+          }
+        });
+        book.classList.toggle('closed-front', current === 0);
+        book.classList.toggle('closed-back', current === n);
+        updateControls();
+      }
+
+      function go(delta) {
+        if (mq.matches) {
+          var nr = Math.max(0, Math.min(lastR, ri + delta));
+          if (nr === ri) return;
+          ri = nr; renderReader(delta); updateControls();
+        } else {
+          var next = Math.max(0, Math.min(n, current + delta));
+          if (next === current) return;
+          var prev = current; current = next; render(prev);
+        }
+      }
+
+      prevBtn.addEventListener('click', function () { go(-1); });
+      nextBtn.addEventListener('click', function () { go(1); });
+
+      var cover = book.querySelector('.cover');
+      cover.addEventListener('click', function () { if (current === 0) go(1); });
+      cover.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && current === 0) { e.preventDefault(); go(1); }
+      });
+      readerPage.addEventListener('click', function (e) { if (ri === 0 && e.target.closest('.reader-cover')) go(1); });
+      readerPage.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && ri === 0 && e.target.closest('.reader-cover')) { e.preventDefault(); go(1); }
+      });
+
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      });
+
+      // Swipe sa touch screen
+      var startX = null;
+      [stage, reader].forEach(function (el) {
+        el.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        el.addEventListener('touchend', function (e) {
+          if (startX === null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 50 && !e.target.closest('a')) go(dx < 0 ? 1 : -1);
+          startX = null;
+        }, { passive: true });
+      });
+
+      /* ---------- Awtomatikong pagliit ng teksto para kasya ang buong sanggunian sa bawat pahina ---------- */
+      function fit() {
+        Array.prototype.forEach.call(book.querySelectorAll('.page-inner'), function (el) {
+          if (!el.getClientRects().length) return;
+          el.style.fontSize = '';
+          var fs = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+          while (el.scrollHeight > el.clientHeight + 1 && fs > 7 && guard++ < 60) {
+            fs -= 0.25;
+            el.style.fontSize = fs + 'px';
+          }
+        });
+      }
+      var fitTimer = 0;
+      function scheduleFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 120); }
+      window.addEventListener('resize', scheduleFit);
+      window.addEventListener('orientationchange', scheduleFit);
+
+      function onMode() { renderReader(0); updateControls(); scheduleFit(); }
+      if (mq.addEventListener) mq.addEventListener('change', onMode); else mq.addListener(onMode);
+
+      render(0);
+      renderReader(0);
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('load', fit);
+    })();
+  </script>
+  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tl',
+        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
