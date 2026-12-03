@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- Google Translate: isalin ang buong pahina -->
   <div class="translate-bar">
     <div class="translate-inner">
       <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
@@ -22,7 +21,6 @@
     </div>
   </div>
 
-  <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
       <i class="fa-solid fa-wheat-awn logo-icon"></i>
@@ -37,9 +35,7 @@
     </nav>
   </header>
 
-  <!-- Main Container -->
   <main class="container">
-    <!-- Card para sa mga Sanggunian -->
     <section class="card">
       <div class="card-header">
         <div class="card-icon"><i class="fa-solid fa-book"></i></div>
@@ -49,12 +45,9 @@
         </div>
       </div>
 
-      <!-- Aklat ng mga Sanggunian. Nakaayos nang alpabetiko (Chicago, 17th ed.).
-           Para magdagdag ng sanggunian, maglagay ng bagong <li class="ref-item"> sa isang pahina. -->
       <div class="book-wrap notranslate" translate="no">
         <div class="book-stage" id="bookStage" tabindex="0" aria-label="Aklat ng mga sanggunian. Gamitin ang kaliwa at kanang arrow key upang magpalit ng pahina.">
           <div class="book closed-front" id="book">
-          <!-- Pabalat -->
           <div class="leaf">
             <div class="face front cover" role="button" tabindex="0" aria-label="Buksan ang aklat ng mga sanggunian">
               <div class="cover-frame">
@@ -71,7 +64,6 @@
               </div>
             </div>
           </div>
-          <!-- Dahon 1: Pahina 1 at 2 -->
           <div class="leaf">
             <div class="face front">
               <div class="page-inner">
@@ -94,7 +86,6 @@
               <span class="page-num">2</span>
             </div>
           </div>
-          <!-- Dahon 2: Pahina 3 at 4 -->
           <div class="leaf">
             <div class="face front">
               <div class="page-inner">
@@ -117,7 +108,6 @@
               <span class="page-num">4</span>
             </div>
           </div>
-          <!-- Dahon 3: Pahina 5 at 6 -->
           <div class="leaf">
             <div class="face front">
               <div class="page-inner">
@@ -140,7 +130,6 @@
               <span class="page-num">6</span>
             </div>
           </div>
-          <!-- Dahon 4: Pahina 7 at 8 -->
           <div class="leaf">
             <div class="face front">
               <div class="page-inner">
@@ -162,7 +151,33 @@
               <span class="page-num">8</span>
             </div>
           </div>
-          <!-- Likod na Pabalat -->
+          <div class="leaf">
+            <div class="face front">
+              <div class="page-inner page-credits">
+                <h5 class="page-head"><i class="fa-solid fa-users"></i> Mga Kasapi ng Pangkat</h5>
+                <div class="credits-rule" aria-hidden="true"></div>
+                <ul class="credit-list">
+                  <li class="credit-name">Hadley Mckaila A. Asuncion</li>
+                  <li class="credit-name">Hannah R. Tolentino</li>
+                  <li class="credit-name">Jans Gale T. Lobendino</li>
+                  <li class="credit-name">Prince Jemiah P. Aba</li>
+                  <li class="credit-name">Nicole Andrea C. Enrile</li>
+                  <li class="credit-name">Richard Jr. M. Lozano</li>
+                  <li class="credit-name">Sophia Yasha D. Calajate</li>
+                </ul>
+              </div>
+              <span class="page-num">9</span>
+            </div>
+            <div class="face back">
+              <div class="page-inner page-closing">
+                <i class="fa-solid fa-wheat-awn closing-icon"></i>
+                <p class="closing-title">Proyektong Pangwika: Pagay</p>
+                <div class="credits-rule" aria-hidden="true"></div>
+                <p class="closing-note">Unibersidad ng Pilipinas Baguio</p>
+              </div>
+              <span class="page-num">10</span>
+            </div>
+          </div>
           <div class="leaf">
             <div class="face front endpaper">
               <div class="endpaper-inner"><i class="fa-solid fa-seedling"></i></div>
@@ -177,7 +192,6 @@
           </div>
         </div>
 
-        <!-- Isang pahina lang sa maliliit na screen (phone) para makita nang buo ang bawat sanggunian -->
         <div class="reader" id="reader">
           <div class="reader-page" id="readerPage"></div>
         </div>
@@ -189,34 +203,8 @@
         </div>
       </div>
     </section>
-
-    <!-- Mga Kasapi (credits) -->
-    <section class="card card-spaced credits-card">
-      <div class="credits">
-        <span class="credits-kicker"><i class="fa-solid fa-wheat-awn"></i> Proyektong Pangwika: Pagay</span>
-        <h2 class="credits-title">Mga Kasapi ng Pangkat</h2>
-        <div class="credits-rule" aria-hidden="true"></div>
-        <ul class="credits-list notranslate" translate="no">
-          <!-- =====================================================================
-               ILAGAY DITO ANG PANGALAN NG 7 KASAPI.
-               Palitan ang "Pangalan ng Kasapi 1" hanggang "Pangalan ng Kasapi 7"
-               ng buong pangalan. Kopyahin ang isang <li class="credit-name"> kung
-               kailangan pang magdagdag.
-               ===================================================================== -->
-            <li class="credit-name">Richard Jr. M. Lozano</li>
-            <li class="credit-name">Hannah Tolentino</li>
-            <li class="credit-name">Jans Gale Lobendino</li>
-            <li class="credit-name">Hadley Mckaila Asuncion</li>
-            <li class="credit-name">Nicole Andrea Enrile</li>
-            <li class="credit-name">Prince Jemiah Aba</li>
-            <li class="credit-name">Sophia Calajate</li>
-        </ul>
-        <p class="credits-note">Unibersidad ng Pilipinas Baguio</p>
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
@@ -231,13 +219,12 @@
       var prevBtn = document.getElementById('bookPrev');
       var nextBtn = document.getElementById('bookNext');
       var indicator = document.getElementById('bookIndicator');
-      var n = leaves.length;      // kabuuang dahon (kasama ang pabalat)
-      var contentLeaves = n - 2;  // dahong may sanggunian
-      var current = 0;            // bilang ng dahong nakabuklat na (aklat na may 2 pahina)
-      var ri = 0;                 // kasalukuyang pahina sa phone (0 = pabalat)
+      var n = leaves.length;
+      var contentLeaves = n - 2;
+      var current = 0;
+      var ri = 0;
       var mq = window.matchMedia('(max-width: 760px)');
 
-      /* ---------- Mga pahina para sa phone (kinopya mula sa aklat) ---------- */
       var rp = [{ cover: true }];
       for (var k = 1; k <= contentLeaves; k++) {
         ['front', 'back'].forEach(function (side, s) {
@@ -263,7 +250,6 @@
         }
       }
 
-      /* ---------- Mga kontrol ---------- */
       function label() {
         if (mq.matches) return ri === 0 ? 'Pabalat' : 'Pahina ' + ri + ' ng ' + lastR;
         if (current === 0) return 'Pabalat';
@@ -328,7 +314,6 @@
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       });
 
-      // Swipe sa touch screen
       var startX = null;
       [stage, reader].forEach(function (el) {
         el.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
@@ -340,7 +325,6 @@
         }, { passive: true });
       });
 
-      /* ---------- Awtomatikong pagliit ng teksto para kasya ang buong sanggunian sa bawat pahina ---------- */
       function fit() {
         Array.prototype.forEach.call(book.querySelectorAll('.page-inner'), function (el) {
           if (!el.getClientRects().length) return;
@@ -367,17 +351,7 @@
       window.addEventListener('load', fit);
     })();
   </script>
-  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'tl',
-        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
+  <script src="translate.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
