@@ -146,14 +146,12 @@
               <i class="fa-solid fa-circle-play"></i>
               <span>Ilagay dito ang music video</span>
             </div>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ra1-UZa-vOY?si=IGQvyp5jqcMueyLO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>          </div>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ra1-UZa-vOY?si=sicRKkCGU6LkZcIz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>          </div>
           <figcaption class="video-caption">
             <span class="lalawigan-badge"><i class="fa-solid fa-film"></i> Music Video</span>
-            <h4 class="video-title"><span translate="no" class="notranslate">Song Title: Pagay</span></h4>
-            <p class="video-artist"><i class="fa-solid fa-microphone-lines"></i> Composer: <span translate="no" class="notranslate">Luz Membrot</span></p>
-            <p class="video-artist"><i class="fa-solid fa-microphone-lines"></i> Performed by: <span translate="no" class="notranslate">Salidummay, Dap-ayan ti Kultura iti Kordilyera</span></p>
-            <p class="video-artist"><i class="fa-solid fa-microphone-lines"></i> Publisher / Platform: <span translate="no" class="notranslate">Partners for Indigenous Knowledge Philippines (PIKP Inc.)</span></p>
-            <p class="video-desc">blahblahblah <span translate="no" class="notranslate">blahblah</span>.</p>
+            <h4 class="video-title"><span translate="no" class="notranslate">Salidummay</span></h4>
+            <p class="video-artist"><i class="fa-solid fa-microphone-lines"></i> Artist: <span translate="no" class="notranslate">Pangalan ng Artist</span></p>
+            <p class="video-desc">Maikling paglalarawan ng music video at ng kanta. Ilagay dito kung sino ang gumawa o umawit at kung ano ang ipinapakita nito tungkol sa <span translate="no" class="notranslate">pagay</span>.</p>
           </figcaption>
         </figure>
 
@@ -211,29 +209,43 @@
     (function () {
       var cards = document.querySelectorAll('.larang-card[data-target]');
       var panels = document.querySelectorAll('.larang-panel');
-      var frames = document.querySelectorAll('.video-frame iframe');
 
-      Array.prototype.forEach.call(frames, function (f) {
-        var src = f.getAttribute('src') || '';
-        var clean = src.replace(/([?&])autoplay=1&?/i, '$1').replace(/[?&]$/, '');
-        if (clean !== src) f.setAttribute('src', clean);
-        f.setAttribute('allow', (f.getAttribute('allow') || '').replace(/autoplay;?\s*/gi, '').trim());
-        f.setAttribute('loading', 'lazy');
+      Array.prototype.forEach.call(document.querySelectorAll('.video-frame video'), function (v) {
+        v.autoplay = false;
+        v.removeAttribute('autoplay');
+        v.pause();
       });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.video-frame iframe'), function (f) {
+        var src = f.getAttribute('src') || '';
+        src = src.replace(/([?&])autoplay=1&?/i, '$1').replace(/[?&]$/, '');
+        f.setAttribute('data-src', src);
+        f.setAttribute('allow', (f.getAttribute('allow') || '').replace(/autoplay;?\s*/gi, '').trim());
+        if (!f.closest('.larang-panel.active')) f.removeAttribute('src');
+        else f.setAttribute('src', src);
+      });
+
+      function unloadVideos(panel) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.video-frame video'), function (v) { v.pause(); });
+        Array.prototype.forEach.call(panel.querySelectorAll('.video-frame iframe'), function (f) {
+          f.removeAttribute('src');
+        });
+      }
+      function loadVideos(panel) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.video-frame iframe'), function (f) {
+          if (!f.getAttribute('src') && f.getAttribute('data-src')) f.setAttribute('src', f.getAttribute('data-src'));
+        });
+      }
 
       function show(card) {
         var leaving = document.querySelector('.larang-panel.active');
-        if (leaving && leaving.id !== card.dataset.target) {
-          Array.prototype.forEach.call(leaving.querySelectorAll('.video-frame iframe'), function (f) {
-            var s = f.getAttribute('src');
-            f.setAttribute('src', 'about:blank');
-            f.setAttribute('src', s);
-          });
-        }
+        var target = document.getElementById(card.dataset.target);
+        if (leaving && leaving !== target) unloadVideos(leaving);
         cards.forEach(function (c) { c.classList.remove('active'); });
         panels.forEach(function (p) { p.classList.remove('active'); });
         card.classList.add('active');
-        document.getElementById(card.dataset.target).classList.add('active');
+        target.classList.add('active');
+        loadVideos(target);
       }
       cards.forEach(function (card) {
         card.addEventListener('click', function () { show(card); });
