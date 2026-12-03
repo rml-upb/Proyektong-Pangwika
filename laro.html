@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- Google Translate: isalin ang buong pahina -->
   <div class="translate-bar">
     <div class="translate-inner">
       <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
@@ -22,7 +21,6 @@
     </div>
   </div>
 
-  <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
       <i class="fa-solid fa-wheat-awn logo-icon"></i>
@@ -37,7 +35,6 @@
     </nav>
   </header>
 
-  <!-- Main Container -->
   <main class="container">
     <section class="card">
       <div class="card-header">
@@ -48,14 +45,12 @@
         </div>
       </div>
 
-      <!-- Pinoy Henyo: Pagay Edition (isang manlalaro) -->
       <div class="henyo" id="henyo">
 
-        <!-- 1. Setup -->
         <section class="henyo-screen" id="henyoStart">
           <div class="henyo-title">
             <span class="henyo-badge"><i class="fa-solid fa-wheat-awn"></i> <span translate="no" class="notranslate">Pagay</span> Edition</span>
-            <h3>Pinoy Henyo</h3>
+            <h3><span translate="no" class="notranslate">Pinoy Henyo</span></h3>
             <p>Hulaan ang itinagong salita sa pamamagitan ng mga tanong na sasagutin ng laro ng &ldquo;Oo&rdquo;, &ldquo;Hindi&rdquo;, o &ldquo;Pwede&rdquo;, batay sa nilalaman ng website.</p>
           </div>
 
@@ -80,13 +75,11 @@
           <button type="button" class="henyo-btn henyo-btn-primary henyo-btn-big" id="henyoGo"><i class="fa-solid fa-play"></i> Simulan</button>
         </section>
 
-        <!-- 2. Bilang bago magsimula -->
         <section class="henyo-screen henyo-center" id="henyoCount" hidden>
           <p class="henyo-count-note">Handa ka na? Magsisimula na ang laro!</p>
           <div class="henyo-count-num" id="henyoCountNum" aria-live="assertive">3</div>
         </section>
 
-        <!-- 3. Laro -->
         <section class="henyo-screen" id="henyoPlay" hidden>
           <div class="henyo-bar">
             <div class="henyo-stat"><i class="fa-regular fa-clock"></i> <strong id="henyoTime">3:00</strong></div>
@@ -97,7 +90,7 @@
 
           <div class="henyo-card-frame" id="henyoCardFrame">
             <div class="henyo-card">
-              <div class="henyo-letters notranslate" id="henyoLetters" translate="no" aria-label="Itinagong salita"></div>
+              <div class="henyo-letters" id="henyoLetters" aria-label="Itinagong salita"></div>
               <div class="henyo-tools">
                 <button type="button" class="henyo-mini" id="henyoHint"><i class="fa-regular fa-lightbulb"></i> Pahiwatig <small>(&minus;10s)</small></button>
                 <button type="button" class="henyo-mini" id="henyoSkip"><i class="fa-solid fa-forward"></i> Laktawan</button>
@@ -110,28 +103,102 @@
             <input type="text" id="henyoInput" placeholder="I-type ang hula mo dito&hellip;" autocapitalize="off" spellcheck="false">
             <button type="submit" class="henyo-btn henyo-btn-primary" id="henyoGuessBtn"><i class="fa-solid fa-check"></i> Hulaan</button>
           </form>
-          <p class="henyo-feedback" id="henyoFeedback" aria-live="polite"></p>
+          <p class="henyo-feedback" id="henyoFeedback" aria-live="polite">
+            <span class="fb fb-ok" hidden>Tama!</span>
+            <span class="fb fb-skip" hidden>Ang sagot ay:</span>
+            <span class="fb fb-wrong" hidden>Mali ang hula. −5 segundo</span>
+            <span class="fb fb-hint" hidden>Isang titik ang ibinunyag. −10 segundo</span>
+            <span class="fb fb-last" hidden>Isang titik na lang ang natitira. Hulaan mo na!</span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Pagay</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Ilokano para sa palay na may ipa o balat pa. Ayon sa Austronesian Comparative Dictionary, nagmula ito sa sinaunang Austronesyong “<span translate="no" class="notranslate">pajay</span>” na nangangahulugang “rice in the field, rice plant”.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Paroy</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Bikol. Mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay, at ipinagdiriwang ang <span translate="no" class="notranslate">Libon Paroy Festival</span> bilang pasasalamat sa masaganang ani.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Page / Paguy</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Ifugao. May dokumentadong ugnayan ang tradisyonal na palay sa mga ritwal sa iba’t ibang bahagi ng siklong agrikultural.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Ilik</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Pangasinan para sa butil ng palay pagkatapos anihin pero bago bayuhan. Bahagi ito ng ritwal na <span translate="no" class="notranslate">managtaoag</span>, kung saan ang hugis ng mga butil sa tubig ay ginagamit sa panghuhula.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Pasi</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Cebuano/Bisaya para sa naliligaw o natitirang butil ng palay na may balat pa at aksidenteng nahalo sa bigas.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Tipasi</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Cebuano para sa palay na may ipa o balat. Ginagamit din ito sa pangmamaliit ng taong hindi mahalaga kumpara sa mas makapangyarihan.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Paeay</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Aklanon para sa palay o butil ng palay na hindi pa binubuhat. Makikita rin ito sa kanilang mga bugtong at tradisyonal na panitikan.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Ilao</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Maranao mula sa Lanao del Sur. Ipinapakita nito ang mahalagang papel ng agrikultura at palayan sa kulturang Maranao.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Paley / Pey</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang Yakan. Simbolo ito ng kultura at identidad ng mga Yakan at makikita rin sa kanilang tradisyonal na tela at paniniwala.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Halay</span></strong><span class="fb-sep"> – </span><span class="fb-f">Salitang T’boli. Konektado ito sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli.</span></span>
+            <span class="fb-w" hidden><strong>Oyster Mushroom</strong><span class="fb-sep"> – </span><span class="fb-f">Sa Pasuquin, Ilocos Norte, ginagamit ng mga magsasaka ang natitirang dayami ng <span translate="no" class="notranslate">pagay</span> sa pagpapalaki ng oyster mushroom bilang dagdag-kabuhayan.</span></span>
+            <span class="fb-w" hidden><strong>Dayami</strong><span class="fb-sep"> – </span><span class="fb-f">Natitirang dayami ng <span translate="no" class="notranslate">pagay</span> na ginagamit ng mga magsasaka sa Pasuquin, Ilocos Norte sa pagpapalaki ng oyster mushroom.</span></span>
+            <span class="fb-w" hidden><strong>PhilRice Batac</strong><span class="fb-sep"> – </span><span class="fb-f">Research and demonstration station ng Department of Agriculture sa Batac City, Ilocos Norte para sa hybrid rice seed technology at mga climate-resilient na teknolohiya tulad ng solar-powered irrigation systems.</span></span>
+            <span class="fb-w" hidden><strong>Ilocos Norte</strong><span class="fb-sep"> – </span><span class="fb-f">Umabot sa 47,806.50 metriko tonelada ang produksyon ng <span translate="no" class="notranslate">pagay</span> sa Ilocos Norte noong 2024 ayon sa PSA, samantalang 30,609.00 MT naman sa Ilocos Sur.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Pagay Festival</span></strong><span class="fb-sep"> – </span><span class="fb-f">Pista sa Alicia, Isabela na sumisimbolo sa kasipagan ng mga magsasaka at nagbibigay-galang sa <span translate="no" class="notranslate">pagay</span> bilang mahalagang parte ng pamumuhay.</span></span>
+            <span class="fb-w" hidden><strong><span translate="no" class="notranslate">Salidummay</span></strong><span class="fb-sep"> – </span><span class="fb-f">Prominenteng grupo na ang kanta ay tungkol sa kahalagahan ng <span translate="no" class="notranslate">pagay</span> at ng mga tao, gamit ang tradisyonal na <span translate="no" class="notranslate">oggayam</span> (chant) ng Kalinga.</span></span>
+            <span class="fb-w" hidden><strong>Kanin</strong><span class="fb-sep"> – </span><span class="fb-f">Staple food ng mga Pilipino. Ayon sa 2018–2019 ENNS ng DOST-FNRI, mahigit 95.3% ang kumakain nito araw-araw, at ayon sa NNC, naglalaman ito ng kalahati ng calories na kailangan ng katawan.</span></span>
+            <span class="fb-w" hidden><strong>Bayanihan</strong><span class="fb-sep"> – </span><span class="fb-f">Ayon kay Reynaldo Ilumin (2025), kasama sa malalim na kahulugan ng pagtatanim ng <span translate="no" class="notranslate">pagay</span> para sa mga Ilokano ang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan.</span></span>
+          </p>
 
           <div class="henyo-questions">
             <h4>Magtanong <span id="henyoAsked">(0)</span></h4>
-            <div class="henyo-qgrid" id="henyoQuestions"></div>
+            <div class="henyo-qgrid" id="henyoQuestions">
+            <button type="button" class="henyo-q"><span class="q-text">Ito ba ay mula sa bahaging “Kahalagahan ng <span translate="no" class="notranslate">Pagay</span>” ng website?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">Ito ba ay mula sa bahaging “Mga Larang” ng website?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">Ito ba ay mula o matatagpuan sa Luzon?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">Ito ba ay mula o matatagpuan sa Mindanao?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">May kaugnayan ba ito sa Rehiyon ng Ilocos?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">May kaugnayan ba ito sa ritwal?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">May kaugnayan ba ito sa pista o pagdiriwang?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">May kaugnayan ba ito sa pagkain o kabuhayan?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">Makikita ba ito sa musika, panitikan, o tela?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+            <button type="button" class="henyo-q"><span class="q-text">May iba pa ba itong gamit o kahulugan bukod sa pangunahing kahulugan nito?</span><em class="henyo-ans"><span class="a-oo">Oo</span><span class="a-pwede">Pwede</span><span class="a-hindi">Hindi</span></em></button>
+          </div>
           </div>
         </section>
 
-        <!-- 4. Resulta -->
         <section class="henyo-screen" id="henyoEnd" hidden>
           <div class="henyo-title">
             <span class="henyo-badge"><i class="fa-solid fa-flag-checkered"></i> Tapos na ang laro!</span>
-            <div class="henyo-final"><strong id="henyoFinal">0</strong><span id="henyoFinalLabel">salita ang nahulaan</span></div>
+            <div class="henyo-final"><strong id="henyoFinal">0</strong><span id="henyoFinalLabel">sa 10 salita ang nahulaan</span></div>
           </div>
           <div class="henyo-results">
             <div class="henyo-result-col" id="henyoRightBox">
               <h4><i class="fa-solid fa-circle-check"></i> Mga nahulaan</h4>
-              <ul id="henyoRightList"></ul>
+              <ul id="henyoRightList">
+                <li class="empty" hidden>Wala</li>
+                <li data-i="0" hidden><strong><span translate="no" class="notranslate">Pagay</span></strong><span>Salitang Ilokano para sa palay na may ipa o balat pa. Ayon sa Austronesian Comparative Dictionary, nagmula ito sa sinaunang Austronesyong “<span translate="no" class="notranslate">pajay</span>” na nangangahulugang “rice in the field, rice plant”.</span></li>
+                <li data-i="1" hidden><strong><span translate="no" class="notranslate">Paroy</span></strong><span>Salitang Bikol. Mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay, at ipinagdiriwang ang <span translate="no" class="notranslate">Libon Paroy Festival</span> bilang pasasalamat sa masaganang ani.</span></li>
+                <li data-i="2" hidden><strong><span translate="no" class="notranslate">Page / Paguy</span></strong><span>Salitang Ifugao. May dokumentadong ugnayan ang tradisyonal na palay sa mga ritwal sa iba’t ibang bahagi ng siklong agrikultural.</span></li>
+                <li data-i="3" hidden><strong><span translate="no" class="notranslate">Ilik</span></strong><span>Salitang Pangasinan para sa butil ng palay pagkatapos anihin pero bago bayuhan. Bahagi ito ng ritwal na <span translate="no" class="notranslate">managtaoag</span>, kung saan ang hugis ng mga butil sa tubig ay ginagamit sa panghuhula.</span></li>
+                <li data-i="4" hidden><strong><span translate="no" class="notranslate">Pasi</span></strong><span>Salitang Cebuano/Bisaya para sa naliligaw o natitirang butil ng palay na may balat pa at aksidenteng nahalo sa bigas.</span></li>
+                <li data-i="5" hidden><strong><span translate="no" class="notranslate">Tipasi</span></strong><span>Salitang Cebuano para sa palay na may ipa o balat. Ginagamit din ito sa pangmamaliit ng taong hindi mahalaga kumpara sa mas makapangyarihan.</span></li>
+                <li data-i="6" hidden><strong><span translate="no" class="notranslate">Paeay</span></strong><span>Salitang Aklanon para sa palay o butil ng palay na hindi pa binubuhat. Makikita rin ito sa kanilang mga bugtong at tradisyonal na panitikan.</span></li>
+                <li data-i="7" hidden><strong><span translate="no" class="notranslate">Ilao</span></strong><span>Salitang Maranao mula sa Lanao del Sur. Ipinapakita nito ang mahalagang papel ng agrikultura at palayan sa kulturang Maranao.</span></li>
+                <li data-i="8" hidden><strong><span translate="no" class="notranslate">Paley / Pey</span></strong><span>Salitang Yakan. Simbolo ito ng kultura at identidad ng mga Yakan at makikita rin sa kanilang tradisyonal na tela at paniniwala.</span></li>
+                <li data-i="9" hidden><strong><span translate="no" class="notranslate">Halay</span></strong><span>Salitang T’boli. Konektado ito sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli.</span></li>
+                <li data-i="10" hidden><strong>Oyster Mushroom</strong><span>Sa Pasuquin, Ilocos Norte, ginagamit ng mga magsasaka ang natitirang dayami ng <span translate="no" class="notranslate">pagay</span> sa pagpapalaki ng oyster mushroom bilang dagdag-kabuhayan.</span></li>
+                <li data-i="11" hidden><strong>Dayami</strong><span>Natitirang dayami ng <span translate="no" class="notranslate">pagay</span> na ginagamit ng mga magsasaka sa Pasuquin, Ilocos Norte sa pagpapalaki ng oyster mushroom.</span></li>
+                <li data-i="12" hidden><strong>PhilRice Batac</strong><span>Research and demonstration station ng Department of Agriculture sa Batac City, Ilocos Norte para sa hybrid rice seed technology at mga climate-resilient na teknolohiya tulad ng solar-powered irrigation systems.</span></li>
+                <li data-i="13" hidden><strong>Ilocos Norte</strong><span>Umabot sa 47,806.50 metriko tonelada ang produksyon ng <span translate="no" class="notranslate">pagay</span> sa Ilocos Norte noong 2024 ayon sa PSA, samantalang 30,609.00 MT naman sa Ilocos Sur.</span></li>
+                <li data-i="14" hidden><strong><span translate="no" class="notranslate">Pagay Festival</span></strong><span>Pista sa Alicia, Isabela na sumisimbolo sa kasipagan ng mga magsasaka at nagbibigay-galang sa <span translate="no" class="notranslate">pagay</span> bilang mahalagang parte ng pamumuhay.</span></li>
+                <li data-i="15" hidden><strong><span translate="no" class="notranslate">Salidummay</span></strong><span>Prominenteng grupo na ang kanta ay tungkol sa kahalagahan ng <span translate="no" class="notranslate">pagay</span> at ng mga tao, gamit ang tradisyonal na <span translate="no" class="notranslate">oggayam</span> (chant) ng Kalinga.</span></li>
+                <li data-i="16" hidden><strong>Kanin</strong><span>Staple food ng mga Pilipino. Ayon sa 2018–2019 ENNS ng DOST-FNRI, mahigit 95.3% ang kumakain nito araw-araw, at ayon sa NNC, naglalaman ito ng kalahati ng calories na kailangan ng katawan.</span></li>
+                <li data-i="17" hidden><strong>Bayanihan</strong><span>Ayon kay Reynaldo Ilumin (2025), kasama sa malalim na kahulugan ng pagtatanim ng <span translate="no" class="notranslate">pagay</span> para sa mga Ilokano ang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan.</span></li>
+              </ul>
             </div>
             <div class="henyo-result-col skipped" id="henyoSkipBox">
               <h4><i class="fa-solid fa-forward"></i> Mga nilaktawan</h4>
-              <ul id="henyoSkipList"></ul>
+              <ul id="henyoSkipList">
+                <li class="empty" hidden>Wala</li>
+                <li data-i="0" hidden><strong><span translate="no" class="notranslate">Pagay</span></strong><span>Salitang Ilokano para sa palay na may ipa o balat pa. Ayon sa Austronesian Comparative Dictionary, nagmula ito sa sinaunang Austronesyong “<span translate="no" class="notranslate">pajay</span>” na nangangahulugang “rice in the field, rice plant”.</span></li>
+                <li data-i="1" hidden><strong><span translate="no" class="notranslate">Paroy</span></strong><span>Salitang Bikol. Mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay, at ipinagdiriwang ang <span translate="no" class="notranslate">Libon Paroy Festival</span> bilang pasasalamat sa masaganang ani.</span></li>
+                <li data-i="2" hidden><strong><span translate="no" class="notranslate">Page / Paguy</span></strong><span>Salitang Ifugao. May dokumentadong ugnayan ang tradisyonal na palay sa mga ritwal sa iba’t ibang bahagi ng siklong agrikultural.</span></li>
+                <li data-i="3" hidden><strong><span translate="no" class="notranslate">Ilik</span></strong><span>Salitang Pangasinan para sa butil ng palay pagkatapos anihin pero bago bayuhan. Bahagi ito ng ritwal na <span translate="no" class="notranslate">managtaoag</span>, kung saan ang hugis ng mga butil sa tubig ay ginagamit sa panghuhula.</span></li>
+                <li data-i="4" hidden><strong><span translate="no" class="notranslate">Pasi</span></strong><span>Salitang Cebuano/Bisaya para sa naliligaw o natitirang butil ng palay na may balat pa at aksidenteng nahalo sa bigas.</span></li>
+                <li data-i="5" hidden><strong><span translate="no" class="notranslate">Tipasi</span></strong><span>Salitang Cebuano para sa palay na may ipa o balat. Ginagamit din ito sa pangmamaliit ng taong hindi mahalaga kumpara sa mas makapangyarihan.</span></li>
+                <li data-i="6" hidden><strong><span translate="no" class="notranslate">Paeay</span></strong><span>Salitang Aklanon para sa palay o butil ng palay na hindi pa binubuhat. Makikita rin ito sa kanilang mga bugtong at tradisyonal na panitikan.</span></li>
+                <li data-i="7" hidden><strong><span translate="no" class="notranslate">Ilao</span></strong><span>Salitang Maranao mula sa Lanao del Sur. Ipinapakita nito ang mahalagang papel ng agrikultura at palayan sa kulturang Maranao.</span></li>
+                <li data-i="8" hidden><strong><span translate="no" class="notranslate">Paley / Pey</span></strong><span>Salitang Yakan. Simbolo ito ng kultura at identidad ng mga Yakan at makikita rin sa kanilang tradisyonal na tela at paniniwala.</span></li>
+                <li data-i="9" hidden><strong><span translate="no" class="notranslate">Halay</span></strong><span>Salitang T’boli. Konektado ito sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli.</span></li>
+                <li data-i="10" hidden><strong>Oyster Mushroom</strong><span>Sa Pasuquin, Ilocos Norte, ginagamit ng mga magsasaka ang natitirang dayami ng <span translate="no" class="notranslate">pagay</span> sa pagpapalaki ng oyster mushroom bilang dagdag-kabuhayan.</span></li>
+                <li data-i="11" hidden><strong>Dayami</strong><span>Natitirang dayami ng <span translate="no" class="notranslate">pagay</span> na ginagamit ng mga magsasaka sa Pasuquin, Ilocos Norte sa pagpapalaki ng oyster mushroom.</span></li>
+                <li data-i="12" hidden><strong>PhilRice Batac</strong><span>Research and demonstration station ng Department of Agriculture sa Batac City, Ilocos Norte para sa hybrid rice seed technology at mga climate-resilient na teknolohiya tulad ng solar-powered irrigation systems.</span></li>
+                <li data-i="13" hidden><strong>Ilocos Norte</strong><span>Umabot sa 47,806.50 metriko tonelada ang produksyon ng <span translate="no" class="notranslate">pagay</span> sa Ilocos Norte noong 2024 ayon sa PSA, samantalang 30,609.00 MT naman sa Ilocos Sur.</span></li>
+                <li data-i="14" hidden><strong><span translate="no" class="notranslate">Pagay Festival</span></strong><span>Pista sa Alicia, Isabela na sumisimbolo sa kasipagan ng mga magsasaka at nagbibigay-galang sa <span translate="no" class="notranslate">pagay</span> bilang mahalagang parte ng pamumuhay.</span></li>
+                <li data-i="15" hidden><strong><span translate="no" class="notranslate">Salidummay</span></strong><span>Prominenteng grupo na ang kanta ay tungkol sa kahalagahan ng <span translate="no" class="notranslate">pagay</span> at ng mga tao, gamit ang tradisyonal na <span translate="no" class="notranslate">oggayam</span> (chant) ng Kalinga.</span></li>
+                <li data-i="16" hidden><strong>Kanin</strong><span>Staple food ng mga Pilipino. Ayon sa 2018–2019 ENNS ng DOST-FNRI, mahigit 95.3% ang kumakain nito araw-araw, at ayon sa NNC, naglalaman ito ng kalahati ng calories na kailangan ng katawan.</span></li>
+                <li data-i="17" hidden><strong>Bayanihan</strong><span>Ayon kay Reynaldo Ilumin (2025), kasama sa malalim na kahulugan ng pagtatanim ng <span translate="no" class="notranslate">pagay</span> para sa mga Ilokano ang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan.</span></li>
+              </ul>
             </div>
           </div>
           <div class="henyo-actions">
@@ -143,72 +210,58 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
 
   <script>
     (function () {
-      /* ==========================================================
-         MGA SALITA
-         w = salitang huhulaan, f = kaalaman na ipapakita pagkatapos,
-         alt = ibang tanggap na baybay o sagot (opsyonal).
-         ========================================================== */
-      /* Pantulong: huwag isalin ng Google Translate ang mga salita para sa palay */
-      var NT_RE = /\b(Libon Paroy Festival|Pagay Festival|Page \/ Paguy|Paley \/ Pey|Pagay|Paroy|Paguy|Page|Ilik|Pasi|Tipasi|Paeay|Ilao|Paley|Pey|Halay|Salidummay|Oggayam|pajay|managtaoag)\b/gi;
-      function nt(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(NT_RE, '<span translate="no" class="notranslate">$1</span>');
-      }
 
-      /* Lahat ng salita, tanong, at sagot dito ay hango sa mga nilalaman ng website
-         (Etimolohiya, Mapa, Mga Larang, at Pangunahing Pahina).
-         cat = bahagi ng website, alt = ibang tanggap na sagot, f = kaalamang hango sa website. */
       var WORDS = [
-        { w: "Pagay", cat: "Salita para sa Palay", alt: [], f: "Salitang Ilokano para sa palay na may ipa o balat pa. Ayon sa Austronesian Comparative Dictionary, nagmula ito sa sinaunang Austronesyong “pajay” na nangangahulugang “rice in the field, rice plant”." },
-        { w: "Paroy", cat: "Salita para sa Palay", alt: [], f: "Salitang Bikol. Mahalagang kabuhayan ito sa Bikol na kilala bilang Rice Granary of Albay, at ipinagdiriwang ang Libon Paroy Festival bilang pasasalamat sa masaganang ani." },
-        { w: "Page / Paguy", cat: "Salita para sa Palay", alt: ["page", "paguy"], f: "Salitang Ifugao. May dokumentadong ugnayan ang tradisyonal na palay sa mga ritwal sa iba’t ibang bahagi ng siklong agrikultural." },
-        { w: "Ilik", cat: "Salita para sa Palay", alt: [], f: "Salitang Pangasinan para sa butil ng palay pagkatapos anihin pero bago bayuhan. Bahagi ito ng ritwal na managtaoag, kung saan ang hugis ng mga butil sa tubig ay ginagamit sa panghuhula." },
-        { w: "Pasi", cat: "Salita para sa Palay", alt: [], f: "Salitang Cebuano/Bisaya para sa naliligaw o natitirang butil ng palay na may balat pa at aksidenteng nahalo sa bigas." },
-        { w: "Tipasi", cat: "Salita para sa Palay", alt: [], f: "Salitang Cebuano para sa palay na may ipa o balat. Ginagamit din ito sa pangmamaliit ng taong hindi mahalaga kumpara sa mas makapangyarihan." },
-        { w: "Paeay", cat: "Salita para sa Palay", alt: [], f: "Salitang Aklanon para sa palay o butil ng palay na hindi pa binubuhat. Makikita rin ito sa kanilang mga bugtong at tradisyonal na panitikan." },
-        { w: "Ilao", cat: "Salita para sa Palay", alt: [], f: "Salitang Maranao mula sa Lanao del Sur. Ipinapakita nito ang mahalagang papel ng agrikultura at palayan sa kulturang Maranao." },
-        { w: "Paley / Pey", cat: "Salita para sa Palay", alt: ["paley", "pey"], f: "Salitang Yakan. Simbolo ito ng kultura at identidad ng mga Yakan at makikita rin sa kanilang tradisyonal na tela at paniniwala." },
-        { w: "Halay", cat: "Salita para sa Palay", alt: [], f: "Salitang T’boli. Konektado ito sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli." },
-        { w: "Oyster Mushroom", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["kabute", "mushroom", "oyster"], f: "Sa Pasuquin, Ilocos Norte, ginagamit ng mga magsasaka ang natitirang dayami ng pagay sa pagpapalaki ng oyster mushroom bilang dagdag-kabuhayan." },
-        { w: "Dayami", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["straw"], f: "Natitirang dayami ng pagay na ginagamit ng mga magsasaka sa Pasuquin, Ilocos Norte sa pagpapalaki ng oyster mushroom." },
-        { w: "PhilRice Batac", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: ["philrice", "batac"], f: "Research and demonstration station ng Department of Agriculture sa Batac City, Ilocos Norte para sa hybrid rice seed technology at mga climate-resilient na teknolohiya tulad ng solar-powered irrigation systems." },
-        { w: "Ilocos Norte", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: [], f: "Umabot sa 47,806.50 metriko tonelada ang produksyon ng pagay sa Ilocos Norte noong 2024 ayon sa PSA, samantalang 30,609.00 MT naman sa Ilocos Sur." },
-        { w: "Pagay Festival", cat: "Kahalagahan sa Kulturang Kinabibilangan", alt: ["festival ng pagay"], f: "Pista sa Alicia, Isabela na sumisimbolo sa kasipagan ng mga magsasaka at nagbibigay-galang sa pagay bilang mahalagang parte ng pamumuhay." },
-        { w: "Salidummay", cat: "Larang: Kapaligiran at Kalikasan", alt: ["salidumay"], f: "Prominenteng grupo na ang kanta ay tungkol sa kahalagahan ng pagay at ng mga tao, gamit ang tradisyonal na oggayam (chant) ng Kalinga." },
-        { w: "Kanin", cat: "Larang: Kalusugan", alt: [], f: "Staple food ng mga Pilipino. Ayon sa 2018–2019 ENNS ng DOST-FNRI, mahigit 95.3% ang kumakain nito araw-araw, at ayon sa NNC, naglalaman ito ng kalahati ng calories na kailangan ng katawan." },
-        { w: "Bayanihan", cat: "Kahalagahan sa Rehiyon ng Ilocos", alt: [], f: "Ayon kay Reynaldo Ilumin (2025), kasama sa malalim na kahulugan ng pagtatanim ng pagay para sa mga Ilokano ang pagkakakilanlan, bayanihan, at katutubong kaalamang pangkalikasan." }
+        { w: "Pagay", alt: [] },
+        { w: "Paroy", alt: [] },
+        { w: "Page / Paguy", alt: ["page", "paguy"] },
+        { w: "Ilik", alt: [] },
+        { w: "Pasi", alt: [] },
+        { w: "Tipasi", alt: [] },
+        { w: "Paeay", alt: [] },
+        { w: "Ilao", alt: [] },
+        { w: "Paley / Pey", alt: ["paley", "pey"] },
+        { w: "Halay", alt: [] },
+        { w: "Oyster Mushroom", alt: ["kabute", "mushroom", "oyster"] },
+        { w: "Dayami", alt: ["straw"] },
+        { w: "PhilRice Batac", alt: ["philrice", "batac"] },
+        { w: "Ilocos Norte", alt: [] },
+        { w: "Pagay Festival", alt: ["festival ng pagay"] },
+        { w: "Salidummay", alt: ["salidumay"] },
+        { w: "Kanin", alt: [] },
+        { w: "Bayanihan", alt: [] }
       ];
 
-      /* 10 TANONG. yes = \u201cOo\u201d (nakasaad sa website), maybe = \u201cPwede\u201d (bahagya o kaugnay lang),
-         lahat ng iba pa = \u201cHindi\u201d (hindi nakasaad o hindi ayon sa website). */
       var QUESTIONS = [
-        { t: "Ito ba ay mula sa bahaging “Kahalagahan ng Pagay” ng website?", yes: ["Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte", "Pagay Festival", "Bayanihan"], maybe: [] },
-        { t: "Ito ba ay mula sa bahaging “Mga Larang” ng website?", yes: ["Salidummay", "Kanin"], maybe: ["Ilocos Norte"] },
-        { t: "Ito ba ay mula o matatagpuan sa Luzon?", yes: ["Pagay", "Paroy", "Page / Paguy", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Pagay Festival", "Salidummay"] },
-        { t: "Ito ba ay mula o matatagpuan sa Mindanao?", yes: ["Ilao", "Paley / Pey", "Halay"], maybe: [] },
-        { t: "May kaugnayan ba ito sa Rehiyon ng Ilocos?", yes: ["Pagay", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Bayanihan"] },
-        { t: "May kaugnayan ba ito sa ritwal?", yes: ["Page / Paguy", "Ilik", "Halay"], maybe: ["Pagay"] },
-        { t: "May kaugnayan ba ito sa pista o pagdiriwang?", yes: ["Paroy", "Pagay", "Pagay Festival"], maybe: [] },
-        { t: "May kaugnayan ba ito sa pagkain o kabuhayan?", yes: ["Paroy", "Oyster Mushroom", "Dayami", "Kanin"], maybe: ["Pagay", "PhilRice Batac", "Ilocos Norte", "Pagay Festival"] },
-        { t: "Makikita ba ito sa musika, panitikan, o tela?", yes: ["Paeay", "Paley / Pey", "Salidummay"], maybe: [] },
-        { t: "May iba pa ba itong gamit o kahulugan bukod sa pangunahing kahulugan nito?", yes: ["Tipasi", "Ilik", "Dayami"], maybe: [] }
+        { yes: ["Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte", "Pagay Festival", "Bayanihan"], maybe: [] },
+        { yes: ["Salidummay", "Kanin"], maybe: ["Ilocos Norte"] },
+        { yes: ["Pagay", "Paroy", "Page / Paguy", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Pagay Festival", "Salidummay"] },
+        { yes: ["Ilao", "Paley / Pey", "Halay"], maybe: [] },
+        { yes: ["Pagay", "Ilik", "Oyster Mushroom", "Dayami", "PhilRice Batac", "Ilocos Norte"], maybe: ["Bayanihan"] },
+        { yes: ["Page / Paguy", "Ilik", "Halay"], maybe: ["Pagay"] },
+        { yes: ["Paroy", "Pagay", "Pagay Festival"], maybe: [] },
+        { yes: ["Paroy", "Oyster Mushroom", "Dayami", "Kanin"], maybe: ["Pagay", "PhilRice Batac", "Ilocos Norte", "Pagay Festival"] },
+        { yes: ["Paeay", "Paley / Pey", "Salidummay"], maybe: [] },
+        { yes: ["Tipasi", "Ilik", "Dayami"], maybe: [] }
       ];
       var ROUND_SIZE = 10;
-
       var PENALTY_WRONG = 5000, PENALTY_HINT = 10000;
 
       var $ = function (id) { return document.getElementById(id); };
       var screens = { start: $('henyoStart'), count: $('henyoCount'), play: $('henyoPlay'), end: $('henyoEnd') };
       var timeEl = $('henyoTime'), scoreEl = $('henyoScore'), fillEl = $('henyoTimerFill');
       var lettersEl = $('henyoLetters'), frame = $('henyoCardFrame');
-      var input = $('henyoInput'), feedback = $('henyoFeedback'), qBox = $('henyoQuestions'), askedEl = $('henyoAsked');
+      var input = $('henyoInput'), feedback = $('henyoFeedback'), askedEl = $('henyoAsked');
+      var qButtons = Array.prototype.slice.call(document.querySelectorAll('#henyoQuestions .henyo-q'));
+      var fbWords = feedback.querySelectorAll('.fb-w');
+      var wordIndex = {};
+      WORDS.forEach(function (w, i) { wordIndex[w.w] = i; });
 
       var S = { secs: 180, queue: [], current: null, right: [], skipped: [], endAt: 0, total: 0,
                 tick: 0, running: false, lock: false, cdTimer: 0, fbTimer: 0, nextTimer: 0, revealed: [], asked: 0 };
@@ -225,10 +278,9 @@
           g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + ms / 1000);
           o.connect(g); g.connect(audio.destination);
           o.start(); o.stop(audio.currentTime + ms / 1000);
-        } catch (e) { /* walang tunog, ayos lang */ }
+        } catch (e) {  }
       }
 
-      /* ---------------- setup ---------------- */
       function bindChips(selector, key, attr, parse) {
         var chips = document.querySelectorAll(selector);
         Array.prototype.forEach.call(chips, function (chip) {
@@ -258,11 +310,22 @@
         var s = Math.ceil(ms / 1000), m = Math.floor(s / 60);
         return m + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
       }
-      function setFeedback(text, cls, ms) {
+
+      function clearFeedback() {
         clearTimeout(S.fbTimer);
-        feedback.innerHTML = nt(text);
+        feedback.className = 'henyo-feedback';
+        Array.prototype.forEach.call(feedback.children, function (c) { c.hidden = true; c.classList.remove('full'); });
+      }
+      function showFeedback(kind, cls, ms, word) {
+        clearFeedback();
         feedback.className = 'henyo-feedback' + (cls ? ' ' + cls : '');
-        if (ms) S.fbTimer = setTimeout(function () { feedback.textContent = ''; feedback.className = 'henyo-feedback'; }, ms);
+        feedback.querySelector('.fb-' + kind).hidden = false;
+        if (word) {
+          var w = fbWords[wordIndex[word.w]];
+          w.hidden = false;
+          if (kind === 'ok') w.classList.add('full');
+        }
+        if (ms) S.fbTimer = setTimeout(clearFeedback, ms);
       }
       function penalize(ms) {
         S.endAt -= ms;
@@ -270,11 +333,10 @@
         update();
       }
 
-      /* ---------------- salita at letra ---------------- */
       function renderLetters() {
         var w = S.current.w;
         lettersEl.innerHTML = '';
-        var group = null, idx = 0;
+        var group = null;
         function newGroup() { group = document.createElement('span'); group.className = 'hl-word'; lettersEl.appendChild(group); }
         newGroup();
         for (var i = 0; i < w.length; i++) {
@@ -291,27 +353,21 @@
         }
       }
 
-      function renderQuestions() {
-        qBox.innerHTML = '';
+      function resetQuestions() {
         S.asked = 0; askedEl.textContent = '(0)';
-        QUESTIONS.forEach(function (q) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'henyo-q';
-          var t = document.createElement('span'); t.innerHTML = nt(q.t);
-          var a = document.createElement('em'); a.className = 'henyo-ans';
-          b.appendChild(t); b.appendChild(a);
-          b.addEventListener('click', function () {
-            if (S.lock || b.disabled) return;
-            var w = S.current.w, key = q.yes.indexOf(w) > -1 ? 'oo' : (q.maybe.indexOf(w) > -1 ? 'pwede' : 'hindi');
-            a.textContent = key === 'oo' ? 'Oo' : (key === 'pwede' ? 'Pwede' : 'Hindi');
-            b.classList.add('answered', 'ans-' + key);
-            b.disabled = true;
-            S.asked++; askedEl.textContent = '(' + S.asked + ')';
-            beep(key === 'oo' ? 700 : (key === 'pwede' ? 560 : 330), 110);
-          });
-          qBox.appendChild(b);
-        });
+        qButtons.forEach(function (b) { b.disabled = false; b.className = 'henyo-q'; });
       }
+      qButtons.forEach(function (b, qi) {
+        b.addEventListener('click', function () {
+          if (!S.running || S.lock || b.disabled) return;
+          var q = QUESTIONS[qi], w = S.current.w;
+          var key = q.yes.indexOf(w) > -1 ? 'oo' : (q.maybe.indexOf(w) > -1 ? 'pwede' : 'hindi');
+          b.classList.add('answered', 'ans-' + key);
+          b.disabled = true;
+          S.asked++; askedEl.textContent = '(' + S.asked + ')';
+          beep(key === 'oo' ? 700 : (key === 'pwede' ? 560 : 330), 110);
+        });
+      });
 
       function nextWord() {
         if (!S.queue.length) { finish(false, true); return; }
@@ -320,9 +376,9 @@
         S.lock = false;
         input.value = ''; input.disabled = false;
         $('henyoGuessBtn').disabled = false; $('henyoHint').disabled = false; $('henyoSkip').disabled = false;
-        setFeedback('', '');
+        clearFeedback();
         renderLetters();
-        renderQuestions();
+        resetQuestions();
         if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus();
       }
 
@@ -337,19 +393,19 @@
         $('henyoGuessBtn').disabled = true; $('henyoHint').disabled = true; $('henyoSkip').disabled = true;
       }
 
-      /* ---------------- daloy ng laro ---------------- */
       function start() {
         clearInterval(S.tick); clearTimeout(S.cdTimer); clearTimeout(S.nextTimer); clearTimeout(S.fbTimer);
         S.queue = shuffle(WORDS).slice(0, ROUND_SIZE); S.current = null; S.right = []; S.skipped = []; S.running = false;
         scoreEl.textContent = '0';
-                show('count');
+        clearFeedback();
+        show('count');
         var n = 3, num = $('henyoCountNum');
         num.textContent = n; beep(520, 120);
         (function step() {
           S.cdTimer = setTimeout(function () {
             n--;
             if (n > 0) { num.textContent = n; beep(520, 120); step(); }
-            else { num.textContent = 'Henyo!'; beep(880, 250); S.cdTimer = setTimeout(begin, 600); }
+            else { beep(880, 200); begin(); }
           }, 1000);
         })();
       }
@@ -385,11 +441,11 @@
           S.right.push(S.current);
           scoreEl.textContent = S.right.length;
           beep(660, 140); flash('flash-ok'); lockUI();
-          setFeedback('Tama! ' + S.current.w + ' \u2013 ' + S.current.f, 'ok');
+          showFeedback('ok', 'ok', 0, S.current);
           S.nextTimer = setTimeout(function () { if (S.running) nextWord(); }, 1700);
         } else {
           beep(200, 220, 'square'); flash('flash-bad');
-          setFeedback('Mali ang hula. \u22125 segundo', 'bad', 2200);
+          showFeedback('wrong', 'bad', 2200);
           input.select();
           penalize(PENALTY_WRONG);
         }
@@ -399,11 +455,11 @@
         if (!S.running || S.lock) return;
         var w = S.current.w, hidden = [];
         for (var i = 0; i < w.length; i++) if (/[A-Za-z0-9]/.test(w.charAt(i)) && !S.revealed[i]) hidden.push(i);
-        if (hidden.length <= 1) { setFeedback('Isang titik na lang ang natitira. Hulaan mo na!', '', 2200); return; }
+        if (hidden.length <= 1) { showFeedback('last', '', 2200); return; }
         S.revealed[hidden[Math.floor(Math.random() * hidden.length)]] = true;
         renderLetters();
         beep(600, 120);
-        setFeedback('Isang titik ang ibinunyag. \u221210 segundo', 'bad', 1800);
+        showFeedback('hint', 'bad', 1800);
         penalize(PENALTY_HINT);
       });
 
@@ -411,22 +467,18 @@
         if (!S.running || S.lock) return;
         S.skipped.push(S.current);
         flash('flash-skip'); lockUI();
-        setFeedback('Ang sagot ay: ' + S.current.w, '');
+        showFeedback('skip', '', 0, S.current);
         S.nextTimer = setTimeout(function () { if (S.running) nextWord(); }, 1500);
       });
 
       function fillList(ul, items) {
-        ul.innerHTML = '';
-        if (!items.length) {
-          var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Wala';
-          ul.appendChild(li); return;
-        }
-        items.forEach(function (it) {
-          var li = document.createElement('li');
-          var b = document.createElement('strong'); b.innerHTML = nt(it.w);
-          var p = document.createElement('span'); p.innerHTML = nt(it.f);
-          li.appendChild(b); li.appendChild(p); ul.appendChild(li);
+        var pos = {};
+        items.forEach(function (it, p) { pos[wordIndex[it.w]] = p; });
+        Array.prototype.forEach.call(ul.querySelectorAll('li[data-i]'), function (li) {
+          var i = +li.getAttribute('data-i');
+          if (i in pos) { li.hidden = false; li.style.order = pos[i]; } else { li.hidden = true; }
         });
+        ul.querySelector('.empty').hidden = items.length > 0;
       }
 
       function finish(timeUp, allDone) {
@@ -434,9 +486,7 @@
         S.running = false;
         clearInterval(S.tick); clearTimeout(S.nextTimer); clearTimeout(S.fbTimer);
         if (timeUp) beep(200, 600, 'sawtooth');
-        var n = S.right.length;
-        $('henyoFinal').textContent = n;
-        $('henyoFinalLabel').textContent = 'sa ' + ROUND_SIZE + ' salita ang nahulaan';
+        $('henyoFinal').textContent = S.right.length;
         fillList($('henyoRightList'), S.right);
         fillList($('henyoSkipList'), S.skipped);
         show('end');
@@ -448,17 +498,7 @@
       $('henyoStop').addEventListener('click', function () { finish(false); });
     })();
   </script>
-  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'tl',
-        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
+  <script src="translate.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
