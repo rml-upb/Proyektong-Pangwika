@@ -62,7 +62,7 @@
   }
 
   function skipSpacing(node) {
-    return !!node.closest('.book-wrap, svg, select, script, style, #google_translate_element');
+    return !!node.closest('.ref-text, svg, select, script, style, #google_translate_element');
   }
   var OPEN_BEFORE = /[(\[{"'\u2018\u201C\u00AB\/\u2013\u2014-]$/;
   var CLOSE_AFTER = /^[.,;:!?)\]}"'\u2019\u201D\u00BB\/%\u2013\u2014-]/;
@@ -128,14 +128,14 @@
       var txt = n.data;
       if (!/[A-Za-z\u00C0-\u024F]{3,}/.test(txt)) continue;
       var p = n.parentNode;
-      if (!p || p.closest('font, .notranslate, [translate="no"], script, style, svg, .book-wrap')) continue;
+      if (!p || p.closest('font, .notranslate, [translate="no"], script, style, svg')) continue;
       return true;
     }
     return false;
   }
   function checkShown(el) {
     if (busy || !activeLang() || !isTranslated()) return;
-    if (!el.getClientRects().length) return;
+    if (!el.getClientRects().length || el.closest('.book-wrap')) return;
     if (triedEls.indexOf(el) > -1) return;
     if (hasUntranslated(el)) {
       triedEls.push(el);
