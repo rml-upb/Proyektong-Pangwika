@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- Google Translate: isalin ang buong pahina -->
   <div class="translate-bar">
     <div class="translate-inner">
       <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
@@ -22,7 +21,6 @@
     </div>
   </div>
 
-  <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
       <i class="fa-solid fa-wheat-awn logo-icon"></i>
@@ -37,7 +35,6 @@
     </nav>
   </header>
 
-  <!-- Main Container -->
   <main class="container">
     <section class="card">
       <div class="card-header">
@@ -48,7 +45,6 @@
         </div>
       </div>
 
-      <!-- Mga rehiyon: pindutin para ilipat ang mapa -->
       <div class="region-filter" role="group" aria-label="Pumili ng pulo o pangkat ng pulo">
         <button type="button" class="region-chip active" data-region="all"><i class="fa-solid fa-earth-asia"></i> Buong Pilipinas</button>
         <button type="button" class="region-chip" data-region="luzon"><span class="dot dot-luzon"></span> Luzon</button>
@@ -57,7 +53,6 @@
       </div>
 
       <div class="map-layout">
-        <!-- Mapa (iginuhit mismo gamit ang SVG, walang panlabas na serbisyo) -->
         <div class="map-frame">
           <div id="ph-map">
             <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ng Pilipinas"><defs><path id="isl-luzon" d="M446.5,298.0 L502.1,287.0 L548.0,313.0 L589.9,323.0 L599.6,300.0 L606.4,305.0 L617.2,400.0 L629.8,440.0 L622.0,515.0 L546.0,572.0 L531.4,595.0 L526.5,612.0 L548.0,675.0 L548.0,705.0 L560.6,732.0 L594.7,757.0 L614.2,750.0 L633.8,723.0 L653.3,717.0 L711.7,757.0 L736.1,745.0 L794.6,772.0 L784.9,785.0 L750.8,782.0 L736.1,788.0 L731.2,805.0 L745.9,810.0 L755.6,835.0 L787.8,860.0 L791.7,892.0 L775.1,888.0 L731.2,850.0 L711.7,815.0 L663.0,788.0 L653.3,815.0 L645.5,820.0 L609.4,788.0 L580.1,770.0 L570.4,772.0 L555.8,758.0 L541.1,755.0 L508.9,788.0 L482.6,795.0 L475.8,772.0 L450.5,765.0 L456.3,728.0 L482.6,705.0 L480.7,678.0 L475.8,670.0 L460.2,672.0 L433.9,710.0 L427.0,698.0 L427.0,675.0 L401.7,650.0 L388.1,622.0 L372.4,515.0 L385.1,508.0 L397.8,535.0 L411.4,545.0 L424.1,545.0 L431.0,530.0 L419.2,482.0 L433.9,420.0 L429.0,395.0 L450.5,315.0Z"/><path id="isl-mindoro" d="M477.8,798.0 L507.0,804.0 L531.4,818.0 L538.2,845.0 L541.1,890.0 L528.5,918.0 L502.1,928.0 L485.6,908.0 L468.0,878.0 L454.3,845.0 L443.6,822.0 L460.2,802.0Z"/><path id="isl-palawan" d="M346.1,1010.0 L341.2,1045.0 L287.6,1152.0 L175.5,1275.0 L118.9,1315.0 L114.1,1305.0 L138.5,1272.0 L238.9,1165.0 L333.5,1020.0Z"/><path id="isl-busuanga" d="M375.4,935.0 L399.7,920.0 L421.2,938.0 L404.6,955.0 L385.1,952.0Z"/><path id="isl-culion" d="M390.0,968.0 L407.6,958.0 L409.5,982.0 L391.9,988.0Z"/><path id="isl-marinduque" d="M573.3,810.0 L585.0,795.0 L598.7,808.0 L590.9,828.0 L575.3,825.0Z"/><path id="isl-polillo" d="M567.4,655.0 L585.0,648.0 L596.7,662.0 L583.1,678.0 L567.4,676.0Z"/><path id="isl-catanduanes" d="M780.0,770.0 L804.4,745.0 L821.0,758.0 L817.0,785.0 L799.5,795.0 L781.9,790.0Z"/><path id="isl-burias" d="M677.6,828.0 L694.2,818.0 L703.9,838.0 L690.3,850.0 L678.6,844.0Z"/><path id="isl-masbate" d="M697.1,918.0 L721.5,900.0 L745.9,898.0 L768.3,918.0 L787.8,938.0 L778.1,955.0 L745.9,948.0 L723.5,952.0 L703.9,940.0Z"/><path id="isl-ticao" d="M736.1,888.0 L752.7,880.0 L758.6,902.0 L741.0,908.0Z"/><path id="isl-panay" d="M578.2,962.0 L658.1,990.0 L692.2,992.0 L697.1,1020.0 L679.6,1055.0 L663.0,1080.0 L643.5,1088.0 L589.9,1105.0 L578.2,1085.0 L570.4,1050.0 L585.0,985.0Z"/><path id="isl-guimaras" d="M638.6,1082.0 L651.3,1088.0 L648.4,1105.0 L635.7,1100.0Z"/><path id="isl-negros" d="M731.2,1058.0 L703.9,1140.0 L713.7,1180.0 L700.1,1242.0 L682.5,1245.0 L663.0,1220.0 L628.9,1188.0 L663.0,1135.0 L667.9,1105.0 L687.4,1058.0 L706.9,1053.0Z"/><path id="isl-cebu" d="M780.0,1022.0 L784.9,1050.0 L775.1,1118.0 L716.6,1205.0 L713.7,1192.0 L765.4,1075.0Z"/><path id="isl-bohol" d="M765.4,1185.0 L789.7,1190.0 L819.0,1185.0 L838.5,1170.0 L833.6,1140.0 L809.2,1130.0 L780.0,1135.0 L765.4,1155.0Z"/><path id="isl-leyte" d="M817.0,1045.0 L823.9,1015.0 L853.1,992.0 L875.6,1015.0 L880.4,1055.0 L877.5,1090.0 L887.2,1125.0 L879.4,1152.0 L862.9,1142.0 L856.1,1112.0 L856.1,1088.0 L833.6,1068.0Z"/><path id="isl-samar" d="M807.3,912.0 L840.5,895.0 L882.4,888.0 L921.4,920.0 L936.0,960.0 L934.0,1005.0 L950.6,1052.0 L931.1,1050.0 L884.3,1020.0 L862.9,972.0Z"/><path id="isl-mindanao" d="M931.1,1165.0 L938.0,1200.0 L970.1,1210.0 L994.5,1245.0 L989.6,1285.0 L1031.5,1392.0 L1031.5,1420.0 L1004.2,1455.0 L1009.1,1485.0 L992.6,1522.0 L975.0,1505.0 L960.4,1450.0 L938.0,1438.0 L916.5,1460.0 L916.5,1505.0 L928.2,1545.0 L906.7,1578.0 L885.3,1565.0 L856.1,1572.0 L823.9,1555.0 L799.5,1520.0 L784.9,1495.0 L789.7,1460.0 L780.0,1438.0 L804.4,1422.0 L784.9,1398.0 L724.4,1368.0 L702.0,1388.0 L672.8,1400.0 L624.0,1445.0 L591.8,1460.0 L585.0,1435.0 L599.6,1392.0 L624.0,1372.0 L658.1,1365.0 L680.6,1328.0 L731.2,1280.0 L760.5,1295.0 L765.4,1330.0 L804.4,1325.0 L838.5,1300.0 L877.5,1288.0 L887.2,1265.0 L931.1,1245.0Z"/><path id="isl-basilan" d="M565.5,1490.0 L589.9,1475.0 L614.2,1490.0 L614.2,1515.0 L589.9,1518.0 L570.4,1510.0Z"/><path id="isl-samal" d="M943.8,1430.0 L953.6,1432.0 L955.5,1452.0 L943.8,1450.0Z"/><path id="isl-camiguin" d="M846.3,1230.0 L856.1,1228.0 L858.0,1238.0 L848.3,1240.0Z"/><path id="isl-siargao" d="M975.0,1158.0 L992.6,1160.0 L992.6,1180.0 L979.9,1178.0Z"/><path id="isl-dinagat" d="M926.2,1125.0 L940.9,1115.0 L938.0,1150.0 L928.2,1145.0Z"/><path id="isl-siquijor" d="M726.4,1225.0 L745.9,1228.0 L741.0,1238.0 L726.4,1235.0Z"/><path id="isl-bantayan" d="M745.9,1028.0 L758.6,1026.0 L756.6,1038.0 L746.8,1036.0Z"/><path id="isl-mactan" d="M773.2,1116.0 L781.9,1116.0 L782.9,1125.0 L775.1,1126.0Z"/><path id="isl-camotes" d="M804.4,1080.0 L823.9,1078.0 L823.9,1092.0 L807.3,1092.0Z"/><path id="isl-biliran" d="M819.0,988.0 L833.6,988.0 L833.6,1005.0 L821.0,1002.0Z"/><path id="isl-tablas" d="M575.3,900.0 L594.7,908.0 L594.7,930.0 L580.1,925.0Z"/><path id="isl-sibuyan" d="M628.9,900.0 L648.4,902.0 L648.4,920.0 L631.8,918.0Z"/><path id="isl-romblon" d="M604.5,890.0 L616.2,890.0 L614.2,902.0 L604.5,900.0Z"/><path id="isl-lubang" d="M394.9,768.0 L411.4,768.0 L409.5,780.0 L396.8,778.0Z"/><path id="isl-semirara" d="M514.8,938.0 L531.4,940.0 L528.5,950.0 L516.7,950.0Z"/><path id="isl-jolo" d="M477.8,1542.0 L502.1,1542.0 L507.0,1555.0 L482.6,1560.0Z"/><path id="isl-tawitawi" d="M360.8,1630.0 L394.9,1630.0 L399.7,1655.0 L368.6,1655.0Z"/><path id="isl-sibutu" d="M326.6,1665.0 L346.1,1670.0 L343.2,1685.0 L331.5,1682.0Z"/><path id="isl-pangutaran" d="M438.8,1520.0 L453.4,1518.0 L450.5,1530.0 L438.8,1530.0Z"/><path id="isl-siasi" d="M468.0,1590.0 L482.6,1588.0 L479.7,1600.0 L468.0,1598.0Z"/><path id="isl-batan" d="M575.3,100.0 L586.9,102.0 L585.0,115.0 L575.3,112.0Z"/><path id="isl-itbayat" d="M563.6,68.0 L575.3,68.0 L573.3,82.0 L563.6,80.0Z"/><path id="isl-sabtang" d="M567.4,112.0 L577.2,114.0 L575.3,122.0 L567.4,120.0Z"/><path id="isl-calayan" d="M524.5,212.0 L541.1,212.0 L538.2,225.0 L526.5,222.0Z"/><path id="isl-babuyan" d="M575.3,230.0 L586.9,232.0 L585.0,242.0 L575.3,240.0Z"/><path id="isl-fuga" d="M516.7,260.0 L528.5,260.0 L526.5,268.0 L516.7,266.0Z"/><path id="isl-camiguin_n" d="M573.3,252.0 L585.0,250.0 L585.0,262.0 L575.3,262.0Z"/></defs><rect x="-4000" y="-4000" width="9000" height="9000" fill="#DDEBEE"/><g class="land land-luzon" fill="#E7BDB8" stroke="#8B1E2D" stroke-width="2" stroke-linejoin="round"><use href="#isl-luzon"/><use href="#isl-mindoro"/><use href="#isl-marinduque"/><use href="#isl-polillo"/><use href="#isl-catanduanes"/><use href="#isl-burias"/><use href="#isl-lubang"/><use href="#isl-batan"/><use href="#isl-itbayat"/><use href="#isl-sabtang"/><use href="#isl-calayan"/><use href="#isl-babuyan"/><use href="#isl-fuga"/><use href="#isl-camiguin_n"/><use href="#isl-palawan"/><use href="#isl-busuanga"/><use href="#isl-culion"/><use href="#isl-semirara"/></g><g class="land land-visayas" fill="#BFDDC9" stroke="#2F7D4F" stroke-width="2" stroke-linejoin="round"><use href="#isl-masbate"/><use href="#isl-ticao"/><use href="#isl-panay"/><use href="#isl-guimaras"/><use href="#isl-negros"/><use href="#isl-cebu"/><use href="#isl-bohol"/><use href="#isl-leyte"/><use href="#isl-samar"/><use href="#isl-siquijor"/><use href="#isl-bantayan"/><use href="#isl-mactan"/><use href="#isl-camotes"/><use href="#isl-biliran"/><use href="#isl-tablas"/><use href="#isl-sibuyan"/><use href="#isl-romblon"/></g><g class="land land-mindanao" fill="#EDD39C" stroke="#B07414" stroke-width="2" stroke-linejoin="round"><use href="#isl-mindanao"/><use href="#isl-basilan"/><use href="#isl-samal"/><use href="#isl-camiguin"/><use href="#isl-siargao"/><use href="#isl-dinagat"/><use href="#isl-jolo"/><use href="#isl-tawitawi"/><use href="#isl-sibutu"/><use href="#isl-pangutaran"/><use href="#isl-siasi"/></g><g class="sea-labels"><text class="sea-label" x="185.3" y="690.0" transform="rotate(-76 185.3 690.0)" text-anchor="middle">DAGAT KANLURANG PILIPINAS</text><text class="sea-label" x="936.0" y="530.0" transform="rotate(78 936.0 530.0)" text-anchor="middle">DAGAT NG PILIPINAS</text><text class="sea-label" x="346.1" y="1230.0" transform="rotate(-48 346.1 1230.0)" text-anchor="middle">DAGAT SULU</text><text class="sea-label" x="711.7" y="1635.0" text-anchor="middle">DAGAT CELEBES</text><text class="sea-label small" x="487.5" y="130.0" text-anchor="middle">KIPOT NG LUZON</text></g><g class="region-labels"><text class="region-label" x="526.5" y="325.0" text-anchor="middle">LUZON</text><text class="region-label" x="536.2" y="1195.0" text-anchor="middle">VISAYAS</text><text class="region-label" x="931.1" y="1370.0" text-anchor="middle">MINDANAO</text></g><g id="pinLayer"></g></svg>
@@ -83,7 +78,6 @@
           </div>
         </div>
 
-        <!-- Panel ng impormasyon -->
         <aside class="info-panel" aria-live="polite">
           <div id="mapInfo">
             <div class="info-welcome">
@@ -98,28 +92,21 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
 
   <script>
     (function () {
-      /* ==========================================================
-         DATA NG MGA LOKASYON AT SALITA
-         Para magdagdag ng impormasyon: ilagay ang teksto sa  info: ""
-         ng salitang nais punan. Para magdagdag ng bagong lokasyon,
-         kopyahin ang isang bloke at palitan ang lat/lng.
-         ========================================================== */
-      /* Pantulong: huwag isalin ng Google Translate ang mga salita para sa palay */
-      var NT_RE = /\b(Libon Paroy Festival|Pagay Festival|Page \/ Paguy|Paley \/ Pey|Pagay|Paroy|Paguy|Page|Ilik|Pasi|Tipasi|Paeay|Ilao|Paley|Pey|Halay|Salidummay|Oggayam|pajay|managtaoag)\b/gi;
+
+      var NT_RE = /\b(Pinoy Henyo|Libon Paroy Festival|Pagay Festival|Page \/ Paguy|Paley \/ Pey|Pagay|Paroy|Paguy|Page|Ilik|Pasi|Tipasi|Paeay|Ilao|Paley|Pey|Halay|Salidummay|Oggayam|pajay|managtaoag)\b/gi;
       function nt(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(NT_RE, '<span translate="no" class="notranslate">$1</span>');
       }
 
       var PLACES = [
-        /* ---------------- LUZON ---------------- */
+
         {
           id: 'bikol', region: 'luzon', name: 'Bikol', sub: 'Libon, Albay',
           lat: 13.30, lng: 123.48,
@@ -151,7 +138,6 @@
           ]
         },
 
-        /* ---------------- VISAYAS ---------------- */
         {
           id: 'cebu', region: 'visayas', name: 'Cebu', sub: 'Gitnang Visayas',
           lat: 10.30, lng: 123.85,
@@ -172,12 +158,11 @@
           words: [
             {
               word: 'Paeay', language: 'Wikang Aklanon',
-              info: 'Sa wikang Aklanon, ang salitang paeay ay nangangahulugang palay o butil ng palay na hindi pa binubuhat. Ipinapakita nito ang malalim na ugnayan ng mga Aklanon sa agrikultura, lalo na sa pagtatanim at pagproseso ng palay. Ang salitang ito ay makikita rin sa kanilang mga bugtong at tradisyonal na panitikan.' 
+              info: 'Sa wikang Aklanon, ang salitang paeay ay nangangahulugang palay o butil ng palay na hindi pa binubuhat. Ipinapakita nito ang malalim na ugnayan ng mga Aklanon sa agrikultura, lalo na sa pagtatanim at pagproseso ng palay. Ang salitang ito ay makikita rin sa kanilang mga bugtong at tradisyonal na panitikan.'
             }
           ]
         },
 
-        /* ---------------- MINDANAO ---------------- */
         {
           id: 'lanao', region: 'mindanao', name: 'Lanao del Sur', sub: 'Rehiyon ng Bangsamoro',
           lat: 7.95, lng: 124.30,
@@ -204,13 +189,12 @@
           words: [
             {
               word: 'Halay', language: 'Wikang T\u2019boli',
-              info: 'Ang salitang ito ay konektado sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli.' 
+              info: 'Ang salitang ito ay konektado sa ritwal, kalendaryo, at tradisyonal na pamumuhay ng mga T’boli.'
             }
           ]
         }
       ];
 
-      /* Mga rehiyon: [kanlurang lng, timog lat, silangang lng, hilagang lat] */
       var REGIONS = {
         all:      { label: 'Buong Pilipinas', box: [116.8, 4.4, 127.2, 21.0] },
         luzon:    { label: 'Luzon',           box: [119.6, 12.3, 124.7, 18.9] },
@@ -228,7 +212,6 @@
       function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
       function size() { return { w: wrap.clientWidth || 700, h: wrap.clientHeight || 700 }; }
 
-      /* ---------------- Tanaw (viewBox) ---------------- */
       var view = { cx: 500, cy: 850, h: 1750 };
       var MIN_H = 220, MAX_H = 2300;
       var raf = 0;
@@ -250,7 +233,7 @@
       function apply() {
         var s = size(), asp = s.w / s.h, w = view.h * asp;
         svg.setAttribute('viewBox', (view.cx - w / 2).toFixed(1) + ' ' + (view.cy - view.h / 2).toFixed(1) + ' ' + w.toFixed(1) + ' ' + view.h.toFixed(1));
-        var ppu = s.h / view.h; // pixels bawat yunit
+        var ppu = s.h / view.h;
         pins.forEach(function (p) {
           p.g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ') scale(' + (1 / ppu).toFixed(4) + ')');
         });
@@ -286,18 +269,16 @@
         clampView(); apply();
       }
 
-      /* ---------------- Iskala ---------------- */
       var scaleBar = document.getElementById('scaleBar');
       var scaleText = document.getElementById('scaleText');
       function updateScale(ppu) {
-        var kmPerPx = 1.11 / ppu; // 1 yunit = 1.11 km
+        var kmPerPx = 1.11 / ppu;
         var raw = 90 * kmPerPx, steps = [1, 2, 5, 10, 20, 50, 100, 200, 500], km = steps[0];
         steps.forEach(function (v) { if (v <= raw) km = v; });
         scaleBar.style.width = (km / kmPerPx).toFixed(0) + 'px';
         scaleText.textContent = km + ' km';
       }
 
-      /* ---------------- Mga pin ---------------- */
       var placeById = {};
       function mk(tag, attrs, text) {
         var n = document.createElementNS(NS, tag);
@@ -325,7 +306,6 @@
         pins.push({ id: p.id, g: g, x: xy[0], y: xy[1] });
       });
 
-      /* ---------------- Panel ---------------- */
       var info = document.getElementById('mapInfo');
       var index = document.getElementById('wordIndex');
 
@@ -336,25 +316,37 @@
         return n;
       }
 
-      function renderPlace(p) {
-        info.innerHTML = '';
-        var head = el('div', 'place-head place-' + p.region);
-        head.appendChild(el('span', 'place-region', REGIONS[p.region].label));
-        head.appendChild(el('h3', 'place-name', p.name));
-        var sub = el('p', 'place-sub');
-        sub.innerHTML = '<i class="fa-solid fa-location-dot"></i> ';
-        sub.appendChild(document.createTextNode(p.sub));
-        head.appendChild(sub);
-        info.appendChild(head);
+      var welcome = info.querySelector('.info-welcome');
+      var details = {};
+      function buildDetails() {
+        PLACES.forEach(function (p) {
+          var box = el('div', 'place-detail');
+          box.hidden = true;
+          var head = el('div', 'place-head place-' + p.region);
+          head.appendChild(el('span', 'place-region', REGIONS[p.region].label));
+          head.appendChild(el('h3', 'place-name', p.name));
+          var sub = el('p', 'place-sub');
+          sub.innerHTML = '<i class="fa-solid fa-location-dot"></i> ';
+          sub.appendChild(document.createTextNode(p.sub));
+          head.appendChild(sub);
+          box.appendChild(head);
 
-        p.words.forEach(function (w) {
-          var card = el('article', 'word-entry');
-          card.appendChild(el('span', 'word-lang', w.language));
-          var wt = el('h4', 'word-entry-title'); wt.innerHTML = nt(w.word); card.appendChild(wt);
-          var wi = el('p', w.info ? 'word-entry-info' : 'word-entry-info info-empty');
-          wi.innerHTML = nt(w.info || 'Idadagdag pa ang impormasyon.'); card.appendChild(wi);
-          info.appendChild(card);
+          p.words.forEach(function (w) {
+            var card = el('article', 'word-entry');
+            card.appendChild(el('span', 'word-lang', w.language));
+            var wt = el('h4', 'word-entry-title'); wt.innerHTML = nt(w.word); card.appendChild(wt);
+            var wi = el('p', w.info ? 'word-entry-info' : 'word-entry-info info-empty');
+            wi.innerHTML = nt(w.info || 'Idadagdag pa ang impormasyon.'); card.appendChild(wi);
+            box.appendChild(card);
+          });
+          info.appendChild(box);
+          details[p.id] = box;
         });
+      }
+
+      function renderPlace(p) {
+        if (welcome) welcome.hidden = true;
+        Object.keys(details).forEach(function (k) { details[k].hidden = (k !== p.id); });
       }
 
       function buildIndex() {
@@ -395,7 +387,6 @@
         }
       }
 
-      /* ---------------- Mga rehiyon ---------------- */
       var chips = document.querySelectorAll('.region-chip');
       function setChip(r) {
         Array.prototype.forEach.call(chips, function (c) { c.classList.toggle('active', c.dataset.region === r); });
@@ -407,7 +398,6 @@
         });
       });
 
-      /* ---------------- Mga kontrol ---------------- */
       function zoomCenter(f) {
         var r = wrap.getBoundingClientRect();
         flyTo({ cx: view.cx, cy: view.cy, h: clamp(view.h * f, MIN_H, MAX_H) }, 350);
@@ -423,7 +413,6 @@
         zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * 0.0016));
       }, { passive: false });
 
-      // Pag-drag (isang daliri) at pinch (dalawang daliri)
       var ptrs = {}, dragging = false, startPt = null;
       wrap.addEventListener('pointerdown', function (e) {
         if (e.target.closest('.map-hud') || e.target.closest('.pin')) return;
@@ -464,24 +453,14 @@
 
       window.addEventListener('resize', function () { apply(); });
 
+      buildDetails();
       buildIndex();
       view = viewFromBox(REGIONS.all.box);
       apply();
-      // ayusin muli kapag tapos nang mag-layout ang pahina
       setTimeout(function () { if (!raf) { view = viewFromBox(REGIONS.all.box); apply(); } }, 250);
     })();
   </script>
-  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'tl',
-        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
+  <script src="translate.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
