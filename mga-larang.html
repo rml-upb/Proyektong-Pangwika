@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- Google Translate: isalin ang buong pahina -->
   <div class="translate-bar">
     <div class="translate-inner">
       <span class="translate-label"><i class="fa-solid fa-language"></i> Isalin ang pahina</span>
@@ -22,7 +21,6 @@
     </div>
   </div>
 
-  <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="logo">
       <i class="fa-solid fa-wheat-awn logo-icon"></i>
@@ -37,7 +35,6 @@
     </nav>
   </header>
 
-  <!-- Main Container -->
   <main class="container">
     <section class="card">
       <div class="card-header">
@@ -69,7 +66,6 @@
           <h3>Agrikultura, Ekonomiks, at Kabuhayan</h3>
         </div>
 
-        <!-- 1. Agrikultura sa Ekonomiya -->
         <div class="detail-quote">
           <i class="fa-solid fa-quote-right quote-mark"></i>
           <p>Ang pangunahing sektor na nagtataguyod sa ekonomiya ng Pilipinas ay ang sektor ng agrikultura. Patuloy itong nagsisilbing hanapbuhay sa sambayanang Pilipino lalo na sa kalayunan sa kabila ng paglaganap ng urbanisasyon at paglitaw ng mga industriya sa bansa.</p>
@@ -78,7 +74,6 @@
 
         <div class="lalawigan-grid">
 
-          <!-- 2. Pangasinan -->
           <article class="lalawigan-card">
             <span class="lalawigan-badge"><i class="fa-solid fa-trophy"></i> Top Rice-Producing Province</span>
             <h4>Pangasinan</h4>
@@ -100,7 +95,6 @@
             <p class="source-note"><i class="fa-solid fa-landmark"></i> Pinagmulan ng datos: PSA</p>
           </article>
 
-          <!-- 3. Ilocos Norte (Dingras) -->
           <article class="lalawigan-card">
             <span class="lalawigan-badge"><i class="fa-solid fa-seedling"></i> Rice Granary</span>
             <h4>Ilocos Norte (Dingras)</h4>
@@ -127,7 +121,6 @@
         </div>
       </div>
 
-      <!-- Kapaligiran at Kalikasan -->
       <div class="larang-detail larang-panel" id="panel-kalikasan">
         <div class="detail-heading">
           <i class="fa-solid fa-leaf"></i>
@@ -147,6 +140,24 @@
           <p>Ang kanta ng prominenteng grupong <span translate="no" class="notranslate">Salidummay</span> ay tungkol sa kahalagahan ng <span translate="no" class="notranslate">pagay</span> at ng mga tao. Ginagamit ng kanta ang tradisyonal na <span translate="no" class="notranslate">oggayam</span> (o chant) ng Kalinga upang ilarawan ang epekto ng mga kilos at galaw ng mga tao sa <span translate="no" class="notranslate">pagay</span> at ang pagtubo nito.</p>
         </div>
 
+        <figure class="video-card">
+          <div class="video-frame">
+            <div class="video-placeholder">
+              <i class="fa-solid fa-circle-play"></i>
+              <span><iframe width="560" height="315" src="https://www.youtube.com/embed/ra1-UZa-vOY?si=IGQvyp5jqcMueyLO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></span>
+            </div>
+            <!-- MUSIC VIDEO: paste your embed code right below this comment, e.g.
+                 <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Salidummay music video" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                 It automatically fills the box and covers the placeholder above. -->
+          </div>
+          <figcaption class="video-caption">
+            <span class="lalawigan-badge"><i class="fa-solid fa-film"></i> Music Video</span>
+            <h4 class="video-title"><span translate="no" class="notranslate">Salidummay</span></h4>
+            <p class="video-artist"><i class="fa-solid fa-microphone-lines"></i> Artist: <span translate="no" class="notranslate">Pangalan ng Artist</span></p>
+            <p class="video-desc">Maikling paglalarawan ng music video at ng kanta. Ilagay dito kung sino ang gumawa o umawit at kung ano ang ipinapakita nito tungkol sa <span translate="no" class="notranslate">pagay</span>.</p>
+          </figcaption>
+        </figure>
+
         <div class="contrast-grid">
           <div class="contrast-card lanta">
             <div class="contrast-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
@@ -161,7 +172,6 @@
         </div>
       </div>
 
-      <!-- Kalusugan -->
       <div class="larang-detail larang-panel" id="panel-kalusugan">
         <div class="detail-heading">
           <i class="fa-solid fa-heart-pulse"></i>
@@ -194,7 +204,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <p>&copy; 2026 Proyektong Pangwika | Unibersidad ng Pilipinas Baguio</p>
   </footer>
@@ -203,7 +212,25 @@
     (function () {
       var cards = document.querySelectorAll('.larang-card[data-target]');
       var panels = document.querySelectorAll('.larang-panel');
+      var frames = document.querySelectorAll('.video-frame iframe');
+
+      Array.prototype.forEach.call(frames, function (f) {
+        var src = f.getAttribute('src') || '';
+        var clean = src.replace(/([?&])autoplay=1&?/i, '$1').replace(/[?&]$/, '');
+        if (clean !== src) f.setAttribute('src', clean);
+        f.setAttribute('allow', (f.getAttribute('allow') || '').replace(/autoplay;?\s*/gi, '').trim());
+        f.setAttribute('loading', 'lazy');
+      });
+
       function show(card) {
+        var leaving = document.querySelector('.larang-panel.active');
+        if (leaving && leaving.id !== card.dataset.target) {
+          Array.prototype.forEach.call(leaving.querySelectorAll('.video-frame iframe'), function (f) {
+            var s = f.getAttribute('src');
+            f.setAttribute('src', 'about:blank');
+            f.setAttribute('src', s);
+          });
+        }
         cards.forEach(function (c) { c.classList.remove('active'); });
         panels.forEach(function (p) { p.classList.remove('active'); });
         card.classList.add('active');
@@ -217,17 +244,7 @@
       });
     })();
   </script>
-  <!-- Google Translate (ang mga salitang may translate="no" o class="notranslate" ay hindi isasalin) -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'tl',
-        includedLanguages: 'en,tl,ceb,ilo,es,fr,de,ja,ko,zh-CN,ar',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
+  <script src="translate.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
